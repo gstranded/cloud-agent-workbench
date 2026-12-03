@@ -1,0 +1,19 @@
+{
+  "name": "@cloud-agent/qa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=1 unit/*.test.ts",
+    "test:strict": "QA_REQUIRE_IMPLEMENTATION=1 tsx --test --test-concurrency=1 unit/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/yauzl": "^2.10.3",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3",
+    "yauzl": "^3.2.0"
+  }
+}

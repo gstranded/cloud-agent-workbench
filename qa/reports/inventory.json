@@ -1,0 +1,979 @@
+{
+  "unit": {
+    "totals": {
+      "tests": 148,
+      "pass": 147,
+      "fail": 1,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "id": "U-CLI-001",
+        "description": "凭据缺失明确报告未配置 (238.04225ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-002",
+        "description": "凭据齐全且 model/provider 可查询 (5.496583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-003",
+        "description": "配置不含明文密钥并禁用远端工具 (5.909ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-004",
+        "description": "初始化目录只保存配置，不能创建 auth.json (2.971916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-005",
+        "description": "首轮 exec 用 cwd、独立 CODEX_HOME 和 stdin (1.078125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-006",
+        "description": "resume 指定 thread，不能使用 -C/--last (2.68375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-007",
+        "description": "两会话调用环境互不覆盖 (1.561334ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-008",
+        "description": "精确密钥及 Authorization 不进入公开事件 (1.194541ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-009",
+        "description": "归一化 线程绑定 (1.27075ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-010",
+        "description": "归一化 轮次开始 (1.042042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-011",
+        "description": "归一化 最终消息 (0.7585ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-012",
+        "description": "归一化 工具开始 (1.450958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-013",
+        "description": "归一化 工具完成 (1.356791ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-014",
+        "description": "归一化 工作区变化 (1.156292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-015",
+        "description": "归一化 轮次完成 (0.861667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-016",
+        "description": "归一化 元数据告警 (0.770292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-017",
+        "description": "归一化 致命轮次失败 (0.804542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-018",
+        "description": "归一化 顶层错误 (0.798292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-019",
+        "description": "工具非零退出不是 Agent 致命失败 (0.979416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-020",
+        "description": "缺字段/非法对象 1 不使适配器崩溃 (1.509875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-021",
+        "description": "缺字段/非法对象 2 不使适配器崩溃 (1.508375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-022",
+        "description": "缺字段/非法对象 3 不使适配器崩溃 (0.951833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-023",
+        "description": "缺字段/非法对象 4 不使适配器崩溃 (1.123417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-024",
+        "description": "缺字段/非法对象 5 不使适配器崩溃 (0.998708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-025",
+        "description": "缺字段/非法对象 6 不使适配器崩溃 (0.808958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-026",
+        "description": "缺字段/非法对象 7 不使适配器崩溃 (0.742667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-027",
+        "description": "未知事件不误判为完成或致命错误 (0.736ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-028",
+        "description": "事件 payload 中的真实配置密钥也被脱敏 (1.506792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-001",
+        "description": "创建会话初始化工作区且不启动模型 (126.551084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-002",
+        "description": "重复完全相同请求返回同一 run 和一条用户消息 (20.011791ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-003",
+        "description": "相同 requestId 不同内容返回 409 冲突 (10.00975ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-004",
+        "description": "同会话新请求忙时拒绝且不留下消息 (11.718875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-005",
+        "description": "默认两个槽，第三会话排队并自动接续 (38.049042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-006",
+        "description": "配置一个槽保持 FIFO (34.43875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-007",
+        "description": "queued 取消后不启动 runner (12.041375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-008",
+        "description": "running 取消触发 AbortSignal 且保存 partial (36.431333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-009",
+        "description": "exit 非零 最终不显示成功 (60.589459ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-010",
+        "description": "无完成事件 最终不显示成功 (41.939916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-011",
+        "description": "致命事件 最终不显示成功 (39.362084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-012",
+        "description": "整体超时 最终不显示成功 (34.122458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-013",
+        "description": "成功收集成果后落终态并有真实阶段耗时 (33.088125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-014",
+        "description": "下一轮显式 resume 已绑定线程并保持工作区 (75.404417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-015",
+        "description": "缺配置可建会话和查历史，不能伪造执行成功 (12.197625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-016",
+        "description": "活跃会话删除被拒绝，终态后可删除目录和记录 (41.770458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-017",
+        "description": "外会话附件不能引用 (8.297875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-018",
+        "description": "取消终态请求不会改写成功记录 (33.1315ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-019",
+        "description": "重试生成新 run 但复用原用户消息 (32.276292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-020",
+        "description": "显式 resetThread 保持工作区并采用首轮 exec (46.424708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-001",
+        "description": "API v1 与六个状态保持已冻结契约 (0.5115ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-002",
+        "description": "queued 活跃/终态互斥 (0.054125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-003",
+        "description": "running 活跃/终态互斥 (0.035084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-004",
+        "description": "succeeded 活跃/终态互斥 (0.027833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-005",
+        "description": "failed 活跃/终态互斥 (0.03475ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-006",
+        "description": "cancelled 活跃/终态互斥 (0.026833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-007",
+        "description": "interrupted 活跃/终态互斥 (0.028167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-001",
+        "description": "缺实现明确 SKIP，不能记成通过 (208.666833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-002",
+        "description": "严格模式缺实现必须非零退出 (191.079875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-003",
+        "description": "已配置 adapter 导入失败不能被掩盖为 SKIP (213.352459ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-001",
+        "description": "会话字段、空列表与未知 ID (92.1375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-002",
+        "description": "重复 sessionId 不覆盖既有记录 (7.514208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-003",
+        "description": "重命名保留线程、更新时间与中文 (10.472708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-004",
+        "description": "线程绑定和显式清空 (57.8965ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-005",
+        "description": "排序按最近更新时间，查询不串会话 (32.442625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-006",
+        "description": "run 和 userMessage 原子写入 (25.119666ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-007",
+        "description": "同会话 queued 冲突后不留下用户消息 (9.802959ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-008",
+        "description": "同会话 running 仍占据唯一活跃槽 (8.637709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-009",
+        "description": "不同会话可以各有一个活跃任务 (8.059917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-010",
+        "description": "相同 requestId 在不同会话互不冲突 (8.078875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-011",
+        "description": "终态后重复 requestId 仍由幂等唯一键拒绝 (9.281417ms)",
+        "status": "failed"
+      },
+      {
+        "id": "U-DB-012",
+        "description": "不存在会话的写入失败且无孤儿 run (17.197ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-013",
+        "description": "FIFO 使用时间顺序而非插入顺序 (9.695583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-014",
+        "description": "相同时间的 FIFO 使用稳定 ID (19.789834ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-015",
+        "description": "领取计算排队时长且不可重复领取 (8.505542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-016",
+        "description": "时钟回拨不产生负排队时长 (10.174791ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-017",
+        "description": "queued 取消立即终态且不能领取 (9.071083ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-018",
+        "description": "running 取消只请求停止，保持第一次时间 (9.610208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-019",
+        "description": "取消与成功竞态最终不误报成功 (24.356292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-020",
+        "description": "终态取消幂等，未知任务返回 null (18.712458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-021",
+        "description": "错误阶段、用量与三阶段时间保持 (12.95075ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-022",
+        "description": "重试复用原用户消息，轮次不重复 (16.054042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-023",
+        "description": "助手 partial 消息与 user 消息顺序保持 (10.575541ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-024",
+        "description": "事件递增、深层 payload 保真、after 为排除游标 (14.47375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-025",
+        "description": "分页读取超过单页的全量事件无漏项 (98.5405ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-026",
+        "description": "每个 run 的事件序号独立，未知 run 不能追加 (11.774709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-027",
+        "description": "替换 workspace 清单保留输入和不可变成果 (21.280417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-028",
+        "description": "失败的文件批量写入事务整体回滚 (15.008666ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-029",
+        "description": "重启只标记 running，保留 queued 和终态 (16.402208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-030",
+        "description": "删除级联 run/messages/events/files，不影响其他会话 (12.737667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-031",
+        "description": "关闭重开后 thread、run、事件和文件仍存在 (32.8305ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-032",
+        "description": "两个数据库连接领取不会重复领取同一 run (29.614917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-001",
+        "description": "真实子进程正常完成并汇总结果 (510.1115ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-002",
+        "description": "跨 chunk/UTF-8 字符及 CRLF 不丢字 (587.97925ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-003",
+        "description": "末尾无换行的 JSONL 仍处理 (125.872916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-004",
+        "description": "空行不会导致协议失败 (92.627959ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-005",
+        "description": "非法 JSON 必须作为协议故障或明确诊断 (233.851708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-006",
+        "description": "exit 0 但无 turn.completed 不标完成 (70.598125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-007",
+        "description": "已收到完成事件但非零退出保留非零值 (60.818667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-008",
+        "description": "turn.failed 是致命失败 (69.315834ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-009",
+        "description": "metadata warning 不使成功任务失败 (73.656084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-010",
+        "description": "stderr 在结果返回前脱敏 (296.662917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-011",
+        "description": "大量 stderr 不死锁且采集有上限 (82.64325ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-012",
+        "description": "超过 1 MiB 的单行不能无界缓存 (63.15025ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-013",
+        "description": "整体超时能够结束挂起子进程 (368.390917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-014",
+        "description": "主动取消挂起子进程 (316.343333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-015",
+        "description": "忽略 SIGTERM 的进程升级 SIGKILL 后退出 (456.007834ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-016",
+        "description": "取消同时回收孙进程，避免只杀父 PID (309.047625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-017",
+        "description": "prompt 经 stdin 保留特殊字符和换行 (55.758417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-018",
+        "description": "参数 shell 元字符作为文本，不触发外部命令 (53.621583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-019",
+        "description": "不存在的可执行文件返回可诊断失败 (1.453833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-001",
+        "description": "初始化目录与 AGENTS 约定，重复初始化不覆盖 (137.212458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-002",
+        "description": "两会话 workspace 和 CODEX_HOME 不同 (16.77ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-003",
+        "description": "拒绝非法 sessionId \"../escape\" (18.308667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-004",
+        "description": "拒绝非法 sessionId \"/tmp/escape\" (8.897541ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-005",
+        "description": "拒绝非法 sessionId \"a/b\" (8.227958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-006",
+        "description": "拒绝非法 sessionId \"a\\\\b\" (10.35425ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-007",
+        "description": "拒绝非法 sessionId \"\" (12.950375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-008",
+        "description": "拒绝非法 sessionId \"..\" (20.84775ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-009",
+        "description": "中文 UTF-8 上传、大小和 SHA256 逐字节一致 (713.596167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-010",
+        "description": "同名上传两个不同材料都保留 (156.818958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-011",
+        "description": "空批次拒绝，空文本文件允许 (73.920416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-012",
+        "description": "10 个材料允许，11 个拒绝且不留下文件 (105.330625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-013",
+        "description": "20 MiB 允许，超过一字节拒绝 (209.631584ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-014",
+        "description": "会话累计恰好 100 MiB 允许，超过一字节拒绝 (37.473375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-015",
+        "description": "单批超过 100 MiB 拒绝，不能把单文件限额当批限额 (77.678958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-016",
+        "description": "拒绝非法 UTF-8/二进制样本 1 (59.093375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-017",
+        "description": "拒绝非法 UTF-8/二进制样本 2 (32.803708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-018",
+        "description": "拒绝非法 UTF-8/二进制样本 3 (44.568625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-019",
+        "description": "拒绝非法 UTF-8/二进制样本 4 (41.249208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-020",
+        "description": "首版拒绝 a.exe (218.729167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-021",
+        "description": "首版拒绝 a.pdf (450.287875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-022",
+        "description": "首版拒绝 .env (39.245959ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-023",
+        "description": "首版拒绝 private.pem (43.053542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-024",
+        "description": "上传路径名拒绝或安全清洗，不能写出工作区 (49.5135ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-025",
+        "description": "批内后一个非法材料不能留下前一个材料 (45.394166ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-026",
+        "description": "回滚新上传不删除旧材料 (97.583875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-027",
+        "description": "扫描排除隐藏文件、凭据、依赖和符号链接 (69.08475ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-028",
+        "description": "文件解析拒绝越界路径 \"../../outside.txt\" (80.980792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-029",
+        "description": "文件解析拒绝越界路径 \"/etc/passwd\" (105.416625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-030",
+        "description": "文件解析拒绝越界路径 \"..\\\\outside.txt\" (45.6855ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-031",
+        "description": "文件解析拒绝越界路径 \"bad\\u0000.txt\" (24.650834ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-032",
+        "description": "直接及中间目录 symlink 越界均拒绝 (40.04875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-033",
+        "description": "成果快照覆盖 code、outputs 和根目录成果 (174.541958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-034",
+        "description": "两轮快照不可变，工作区后续修改不污染旧轮 (68.576916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-035",
+        "description": "失败/取消的部分成果全部标记 partial (57.894209ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-036",
+        "description": "ZIP 实际解压核对内容并排除 inputs、凭据、依赖 (91.836125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-037",
+        "description": "预览 512 KiB 截断标记准确，完整文件可读取 (29.402542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-038",
+        "description": "删除会话幂等且保留另一会话 (45.188083ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-039",
+        "description": "启动清理孤儿目录，仅保留数据库已有会话 (48.526167ms)",
+        "status": "passed"
+      }
+    ]
+  },
+  "python": {
+    "discovered": 53,
+    "cases": [
+      "api/test_http.py::test_f_api_001_health_schema_and_no_secret",
+      "api/test_http.py::test_f_api_002_create_list_history_and_delete",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+      "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+      "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+      "api/test_http.py::test_f_api_005_malformed_json_is_standard_error",
+      "api/test_http.py::test_f_api_006_upload_list_content_download_byte_equality",
+      "api/test_http.py::test_f_api_007_invalid_upload_rejected[a.exe-text]",
+      "api/test_http.py::test_f_api_007_invalid_upload_rejected[.env-secret]",
+      "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+      "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+      "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+      "api/test_http.py::test_f_api_008_eleven_uploads_rejected",
+      "api/test_http.py::test_f_api_009_single_file_over_20_mib_rejected",
+      "api/test_http.py::test_f_api_010_same_name_uploads_are_distinct",
+      "api/test_http.py::test_f_api_011_rename_and_blank_rejection",
+      "api/test_http.py::test_f_api_012_idempotency_and_payload_conflict",
+      "api/test_http.py::test_f_api_013_foreign_attachment_rejected",
+      "api/test_http.py::test_f_api_014_real_file_correctness_and_usage",
+      "api/test_http.py::test_f_api_015_sse_replay_monotonic_and_done",
+      "api/test_http.py::test_f_api_016_invalid_sse_cursor[-1]",
+      "api/test_http.py::test_f_api_016_invalid_sse_cursor[1.5]",
+      "api/test_http.py::test_f_api_016_invalid_sse_cursor[NaN]",
+      "api/test_http.py::test_f_api_016_invalid_sse_cursor[abc]",
+      "api/test_http.py::test_f_api_017_sse_cursor_max_of_header_and_query",
+      "api/test_http.py::test_f_api_018_resume_context_and_old_snapshot",
+      "api/test_http.py::test_f_api_019_cancel_idempotent_and_busy_delete",
+      "api/test_http.py::test_f_api_020_analysis_total_matches_full_input",
+      "browser/test_workbench.py::test_f_ui_001_initial_layout_and_no_console_exception[chromium]",
+      "browser/test_workbench.py::test_f_ui_002_create_session_from_button[chromium]",
+      "browser/test_workbench.py::test_f_ui_003_empty_message_cannot_submit[chromium]",
+      "browser/test_workbench.py::test_f_ui_004_drafts_isolated_by_session[chromium]",
+      "browser/test_workbench.py::test_f_ui_005_upload_chinese_filename[chromium]",
+      "browser/test_workbench.py::test_f_ui_006_unsupported_file_has_readable_error[chromium]",
+      "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]",
+      "browser/test_workbench.py::test_f_ui_008_session_titles_do_not_execute_html[chromium]",
+      "browser/test_workbench.py::test_f_ui_009_real_send_refresh_and_result[chromium]",
+      "browser/test_workbench.py::test_f_ui_010_download_contains_actual_result[chromium]",
+      "browser/test_workbench.py::test_f_ui_011_html_preview_sandbox_and_csp[chromium]",
+      "browser/test_workbench.py::test_f_ui_012_page_close_does_not_cancel_task[chromium]",
+      "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]",
+      "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]"
+    ]
+  },
+  "apiFixture": {
+    "executed": 27,
+    "cases": [
+      {
+        "name": "test_f_api_001_health_schema_and_no_secret",
+        "class": "api.test_http",
+        "timeSeconds": 0.06,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_002_create_list_history_and_delete",
+        "class": "api.test_http",
+        "timeSeconds": 0.031,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+        "class": "api.test_http",
+        "timeSeconds": 0.003,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+        "class": "api.test_http",
+        "timeSeconds": 0.002,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+        "class": "api.test_http",
+        "timeSeconds": 0.001,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+        "class": "api.test_http",
+        "timeSeconds": 0.001,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+        "class": "api.test_http",
+        "timeSeconds": 0.001,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+        "class": "api.test_http",
+        "timeSeconds": 0.001,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+        "class": "api.test_http",
+        "timeSeconds": 0.011,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+        "class": "api.test_http",
+        "timeSeconds": 0.01,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+        "class": "api.test_http",
+        "timeSeconds": 0.011,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+        "class": "api.test_http",
+        "timeSeconds": 0.01,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+        "class": "api.test_http",
+        "timeSeconds": 0.009,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+        "class": "api.test_http",
+        "timeSeconds": 0.168,
+        "status": "failed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+        "class": "api.test_http",
+        "timeSeconds": 0.152,
+        "status": "failed"
+      },
+      {
+        "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+        "class": "api.test_http",
+        "timeSeconds": 0.125,
+        "status": "failed"
+      },
+      {
+        "name": "test_f_api_005_malformed_json_is_standard_error",
+        "class": "api.test_http",
+        "timeSeconds": 0.013,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_006_upload_list_content_download_byte_equality",
+        "class": "api.test_http",
+        "timeSeconds": 0.053,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_007_invalid_upload_rejected[a.exe-text]",
+        "class": "api.test_http",
+        "timeSeconds": 0.017,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_007_invalid_upload_rejected[.env-secret]",
+        "class": "api.test_http",
+        "timeSeconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+        "class": "api.test_http",
+        "timeSeconds": 0.08,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+        "class": "api.test_http",
+        "timeSeconds": 0.146,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+        "class": "api.test_http",
+        "timeSeconds": 0.046,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_008_eleven_uploads_rejected",
+        "class": "api.test_http",
+        "timeSeconds": 0.02,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_009_single_file_over_20_mib_rejected",
+        "class": "api.test_http",
+        "timeSeconds": 0.061,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_010_same_name_uploads_are_distinct",
+        "class": "api.test_http",
+        "timeSeconds": 0.032,
+        "status": "passed"
+      },
+      {
+        "name": "test_f_api_011_rename_and_blank_rejection",
+        "class": "api.test_http",
+        "timeSeconds": 0.015,
+        "status": "passed"
+      }
+    ]
+  },
+  "totalAutomatedDiscovered": 201,
+  "boundary": "API fixture 使用真实 HTTP/应用/SQLite/文件模块与受控 Agent/Runner，未验证真实模型或前端。"
+}

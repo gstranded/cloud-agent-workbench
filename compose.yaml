@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: "0.0.0.0"
+      BACKEND_PORT: "3001"
+      DATA_DIR: "/data"
+      AGENT_PROVIDER: "${AGENT_PROVIDER:-codex}"
+      AGENT_API_BASE_URL: "${AGENT_API_BASE_URL:-}"
+      AGENT_API_KEY: "${AGENT_API_KEY:-}"
+      AGENT_MODEL: "${AGENT_MODEL:-}"
+      MAX_CONCURRENT_RUNS: "${MAX_CONCURRENT_RUNS:-2}"
+      RUN_TIMEOUT_MS: "${RUN_TIMEOUT_MS:-480000}"
+    volumes:
+      - workbench_data:/data
+    pids_limit: 256
+    mem_limit: 2g
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 8s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:80"
+
+volumes:
+  workbench_data:

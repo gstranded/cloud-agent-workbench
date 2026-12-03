@@ -1,0 +1,15 @@
+请帮我开发一个中文离线 CSV 质检小工具。我已上传 sample.csv，请实际读取这份文件，并将成果保存为 code/index.html 和 code/README.md。
+
+页面用浅暖色、清楚的统计卡片和表格，支持选择本地 CSV 文件、也支持粘贴 CSV 文本后点击“开始检查”。HTML、CSS、JavaScript 全部内嵌在一个 HTML 文件中，双击就能使用，不依赖网络、CDN、构建步骤或后端。用标准系统字体即可。
+
+数据规则：
+1. CSV 第一行为表头，数据行数不包含表头；支持含逗号的引号字段和双引号转义，支持 LF / CRLF 和 UTF-8 BOM，不能用简单 split(',') 解析。
+2. 样例字段为 id,date,category,amount,note。id/date/category/amount 为必填，note 可空。空值判定时先 trim，但保存和显示原始字段内容。
+3. amount 是唯一指定的数值列。trim 后必须符合 ^[+-]?\d+(\.\d+)?$，允许零和负数，拒绝空串、N/A、12O.00 和带千位分隔符的数值。金额按十进制精确求和、保留两位小数；不要因其他字段缺失而排除合法金额。
+4. 标明各列空值数量、合法金额数量、amount 合计，以及所有异常数据行。原始行号从文件第一行算起，表头是第1行。
+5. 异常原因使用 EMPTY_id、EMPTY_date、EMPTY_category、EMPTY_amount、INVALID_amount，并在界面或README解释中文含义；空 amount 只记 EMPTY_amount，不再重复记 INVALID_amount。一行多项异常要全部列出。note 为空只计空值，不算异常。
+6. 展示明细表，正确呈现“午餐,双人套餐”和采购 "A4" 纸，不把内容当HTML执行。此次样例没有跨行字段。
+
+先用本地 Node 或 Python 对输入做程序核对，再实现页面。执行必要检查，将实际检查方法、核对结果和检查范围写进 code/README.md。若没有浏览器工具，应明确未做浏览器交互测试，不要宣称已经点过页面。
+
+这一轮先完成导入、解析、统计和异常展示。完成后简短说明成果路径和实际验证结果。

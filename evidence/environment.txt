@@ -1,0 +1,8 @@
+Date: 2026-12-03T08:09:15Z
+Host Node: v24.22.3
+Host Docker: Docker version 29.10.1, build c48360f
+Host Compose: Docker Compose version v5.8.1
+Container Node: v24.23.0
+Container Codex: codex-cli 0.173.0
+Container Python: Python 3.11.2
+Container User: uid=1000(node) gid=1000(node) groups=1000(node)

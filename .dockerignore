@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/dist
+**/coverage
+.env
+.env.*
+!.env.example
+**/*.log
+**/*.sqlite*
+**/auth.json
+evidence
+.data
+data
+.DS_Store

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-sidebar: #f3efe9;
+  --bg-surface: #ffffff;
+  --bg-code: #f5f2ec;
+  --border-warm: #e6e0d6;
+  --border-strong: #d7cfc2;
+  --ink-primary: #1f1c18;
+  --ink-secondary: #6b6359;
+  --ink-muted: #9a9186;
+  --accent: #c45d3a;
+  --accent-hover: #a94b2b;
+  --accent-tint: #fbf0eb;
+  --amber-fg: #b86b1f;
+  --amber-bg: #fdf4e7;
+  --sage-fg: #2f6f4e;
+  --sage-bg: #edf6f0;
+  --slate-fg: #4a647a;
+  --slate-bg: #eff4f7;
+  --brick-fg: #b53d37;
+  --brick-bg: #fbeceb;
+  --umber-fg: #6e655b;
+  --umber-bg: #f2efea;
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-code {
+  font-family: var(--font-mono);
+}
+
+/* Warm editorial prose styling for assistant Markdown */
+.editorial-prose {
+  color: var(--ink-primary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.35;
+}
+
+.editorial-prose h1 { font-size: 1.4rem; }
+.editorial-prose h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border-warm); padding-bottom: 0.25rem; }
+.editorial-prose h3 { font-size: 1.05rem; }
+
+.editorial-prose p {
+  margin: 0.65em 0;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 0.6em 0;
+  padding-left: 1.4rem;
+}
+
+.editorial-prose ul { list-style-type: disc; }
+.editorial-prose ol { list-style-type: decimal; }
+
+.editorial-prose li {
+  margin: 0.25em 0;
+}
+
+.editorial-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.4rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-sidebar);
+  color: var(--ink-secondary);
+  border-radius: 0 8px 8px 0;
+}
+
+.editorial-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-code);
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+  border: 1px solid var(--border-warm);
+}
+
+.editorial-prose pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.9em 0;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 13.5px;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  border: 1px solid var(--border-warm);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.editorial-prose th {
+  background: var(--bg-sidebar);
+  font-weight: 600;
+}
+
+.editorial-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-warm);
+  margin: 1.25em 0;
+}
+
+.editorial-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcd4c8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5baa9;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 1.8s ease-in-out infinite;
+}

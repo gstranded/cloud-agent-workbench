@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="27" time="1.214" timestamp="2026-12-03T16:04:57.819056+08:00" hostname="K67GR2HN24"><testcase classname="api.test_http" name="test_f_api_001_health_schema_and_no_secret" time="0.060" /><testcase classname="api.test_http" name="test_f_api_002_create_list_history_and_delete" time="0.031" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]" time="0.003" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]" time="0.002" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]" time="0.001" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]" time="0.001" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]" time="0.001" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]" time="0.001" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload0]" time="0.011" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload1]" time="0.010" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload2]" time="0.011" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload3]" time="0.010" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload4]" time="0.009" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload5]" time="0.168"><failure message="AssertionError: {&quot;run&quot;:{&quot;id&quot;:&quot;run_552aadbb9d1c4fb0a9d44156a639c990&quot;,&quot;sessionId&quot;:&quot;sess_511fc0425e2a46ae804480730c8ab4c1&quot;,&quot;userMessageId&quot;:&quot;msg_dda4c54849eb47efb3f30edf2ec895c9&quot;,&quot;requestId&quot;:&quot;r&quot;,&quot;message&quot;:&quot;hi&quot;,&quot;fileIds&quot;:[],&quot;status&quot;:&quot;running&quot;,&quot;retryOf&quot;:null,&quot;cancelRequestedAt&quot;:null,&quot;createdAt&quot;:&quot;2026-12-03T08:04:58.010Z&quot;,&quot;startedAt&quot;:&quot;2026-12-03T08:04:58.011Z&quot;,&quot;finishedAt&quot;:null,&quot;queueMs&quot;:1,&quot;execMs&quot;:null,&quot;collectMs&quot;:null,&quot;exitCode&quot;:null,&quot;errorCode&quot;:null,&quot;errorStage&quot;:null,&quot;errorMessage&quot;:null,&quot;usage&quot;:null},&quot;deduplicated&quot;:false}&#10;assert 202 == 400&#10; +  where 202 = &lt;Response [202 Accepted]&gt;.status_code">api = &lt;httpx.Client object at 0x106acd3d0&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x106bff790&gt;
+payload = {'fileIds': 'a', 'message': 'hi', 'requestId': 'r'}
+
+    @pytest.mark.parametrize("payload", [
+        {}, {"requestId": "r", "message": "", "fileIds": []},
+        {"requestId": "r", "message": "   ", "fileIds": []},
+        {"requestId": "", "message": "hi", "fileIds": []},
+        {"requestId": "r", "message": 5, "fileIds": []},
+        {"requestId": "r", "message": "hi", "fileIds": "a"},
+        {"requestId": "r", "message": "hi", "fileIds": [None]},
+        {"requestId": "r", "message": "hi", "fileIds": [], "resetThread": "yes"},
+    ])
+    def test_f_api_004_invalid_run_body_rejected_before_execution(api, new_session, payload):
+        s = new_session()
+&gt;       error(api.post(f"/api/sessions/{s['id']}/runs", json=payload), 400)
+
+api/test_http.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [202 Accepted]&gt;, status = 400, code = None
+
+    def error(response, status, code=None):
+&gt;       assert response.status_code == status, response.text
+E       AssertionError: {"run":{"id":"run_552aadbb9d1c4fb0a9d44156a639c990","sessionId":"sess_511fc0425e2a46ae804480730c8ab4c1","userMessageId":"msg_dda4c54849eb47efb3f30edf2ec895c9","requestId":"r","message":"hi","fileIds":[],"status":"running","retryOf":null,"cancelRequestedAt":null,"createdAt":"2026-12-03T08:04:58.010Z","startedAt":"2026-12-03T08:04:58.011Z","finishedAt":null,"queueMs":1,"execMs":null,"collectMs":null,"exitCode":null,"errorCode":null,"errorStage":null,"errorMessage":null,"usage":null},"deduplicated":false}
+E       assert 202 == 400
+E        +  where 202 = &lt;Response [202 Accepted]&gt;.status_code
+
+api/test_http.py:13: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload6]" time="0.152"><failure message="AssertionError: {&quot;run&quot;:{&quot;id&quot;:&quot;run_567f1aea661540c2948963c3cb2613cf&quot;,&quot;sessionId&quot;:&quot;sess_6ee9792e90b04d06a46a64086d3c4194&quot;,&quot;userMessageId&quot;:&quot;msg_71c53893de1b4c92a017fa8d0ea5adf4&quot;,&quot;requestId&quot;:&quot;r&quot;,&quot;message&quot;:&quot;hi&quot;,&quot;fileIds&quot;:[],&quot;status&quot;:&quot;running&quot;,&quot;retryOf&quot;:null,&quot;cancelRequestedAt&quot;:null,&quot;createdAt&quot;:&quot;2026-12-03T08:04:58.227Z&quot;,&quot;startedAt&quot;:&quot;2026-12-03T08:04:58.228Z&quot;,&quot;finishedAt&quot;:null,&quot;queueMs&quot;:1,&quot;execMs&quot;:null,&quot;collectMs&quot;:null,&quot;exitCode&quot;:null,&quot;errorCode&quot;:null,&quot;errorStage&quot;:null,&quot;errorMessage&quot;:null,&quot;usage&quot;:null},&quot;deduplicated&quot;:false}&#10;assert 202 == 400&#10; +  where 202 = &lt;Response [202 Accepted]&gt;.status_code">api = &lt;httpx.Client object at 0x106acd3d0&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x106c37b80&gt;
+payload = {'fileIds': [None], 'message': 'hi', 'requestId': 'r'}
+
+    @pytest.mark.parametrize("payload", [
+        {}, {"requestId": "r", "message": "", "fileIds": []},
+        {"requestId": "r", "message": "   ", "fileIds": []},
+        {"requestId": "", "message": "hi", "fileIds": []},
+        {"requestId": "r", "message": 5, "fileIds": []},
+        {"requestId": "r", "message": "hi", "fileIds": "a"},
+        {"requestId": "r", "message": "hi", "fileIds": [None]},
+        {"requestId": "r", "message": "hi", "fileIds": [], "resetThread": "yes"},
+    ])
+    def test_f_api_004_invalid_run_body_rejected_before_execution(api, new_session, payload):
+        s = new_session()
+&gt;       error(api.post(f"/api/sessions/{s['id']}/runs", json=payload), 400)
+
+api/test_http.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [202 Accepted]&gt;, status = 400, code = None
+
+    def error(response, status, code=None):
+&gt;       assert response.status_code == status, response.text
+E       AssertionError: {"run":{"id":"run_567f1aea661540c2948963c3cb2613cf","sessionId":"sess_6ee9792e90b04d06a46a64086d3c4194","userMessageId":"msg_71c53893de1b4c92a017fa8d0ea5adf4","requestId":"r","message":"hi","fileIds":[],"status":"running","retryOf":null,"cancelRequestedAt":null,"createdAt":"2026-12-03T08:04:58.227Z","startedAt":"2026-12-03T08:04:58.228Z","finishedAt":null,"queueMs":1,"execMs":null,"collectMs":null,"exitCode":null,"errorCode":null,"errorStage":null,"errorMessage":null,"usage":null},"deduplicated":false}
+E       assert 202 == 400
+E        +  where 202 = &lt;Response [202 Accepted]&gt;.status_code
+
+api/test_http.py:13: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload7]" time="0.125"><failure message="AssertionError: {&quot;run&quot;:{&quot;id&quot;:&quot;run_e5691db49d424db8b2b1f6b703214e07&quot;,&quot;sessionId&quot;:&quot;sess_19c8aa8052ea4b55b643fdac58ae5f3d&quot;,&quot;userMessageId&quot;:&quot;msg_5b90c7ff0dbf4dea9db8cdba3f51fd60&quot;,&quot;requestId&quot;:&quot;r&quot;,&quot;message&quot;:&quot;hi&quot;,&quot;fileIds&quot;:[],&quot;status&quot;:&quot;running&quot;,&quot;retryOf&quot;:null,&quot;cancelRequestedAt&quot;:null,&quot;createdAt&quot;:&quot;2026-12-03T08:04:58.378Z&quot;,&quot;startedAt&quot;:&quot;2026-12-03T08:04:58.378Z&quot;,&quot;finishedAt&quot;:null,&quot;queueMs&quot;:0,&quot;execMs&quot;:null,&quot;collectMs&quot;:null,&quot;exitCode&quot;:null,&quot;errorCode&quot;:null,&quot;errorStage&quot;:null,&quot;errorMessage&quot;:null,&quot;usage&quot;:null},&quot;deduplicated&quot;:false}&#10;assert 202 == 400&#10; +  where 202 = &lt;Response [202 Accepted]&gt;.status_code">api = &lt;httpx.Client object at 0x106acd3d0&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x106c37f70&gt;
+payload = {'fileIds': [], 'message': 'hi', 'requestId': 'r', 'resetThread': 'yes'}
+
+    @pytest.mark.parametrize("payload", [
+        {}, {"requestId": "r", "message": "", "fileIds": []},
+        {"requestId": "r", "message": "   ", "fileIds": []},
+        {"requestId": "", "message": "hi", "fileIds": []},
+        {"requestId": "r", "message": 5, "fileIds": []},
+        {"requestId": "r", "message": "hi", "fileIds": "a"},
+        {"requestId": "r", "message": "hi", "fileIds": [None]},
+        {"requestId": "r", "message": "hi", "fileIds": [], "resetThread": "yes"},
+    ])
+    def test_f_api_004_invalid_run_body_rejected_before_execution(api, new_session, payload):
+        s = new_session()
+&gt;       error(api.post(f"/api/sessions/{s['id']}/runs", json=payload), 400)
+
+api/test_http.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = &lt;Response [202 Accepted]&gt;, status = 400, code = None
+
+    def error(response, status, code=None):
+&gt;       assert response.status_code == status, response.text
+E       AssertionError: {"run":{"id":"run_e5691db49d424db8b2b1f6b703214e07","sessionId":"sess_19c8aa8052ea4b55b643fdac58ae5f3d","userMessageId":"msg_5b90c7ff0dbf4dea9db8cdba3f51fd60","requestId":"r","message":"hi","fileIds":[],"status":"running","retryOf":null,"cancelRequestedAt":null,"createdAt":"2026-12-03T08:04:58.378Z","startedAt":"2026-12-03T08:04:58.378Z","finishedAt":null,"queueMs":0,"execMs":null,"collectMs":null,"exitCode":null,"errorCode":null,"errorStage":null,"errorMessage":null,"usage":null},"deduplicated":false}
+E       assert 202 == 400
+E        +  where 202 = &lt;Response [202 Accepted]&gt;.status_code
+
+api/test_http.py:13: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_005_malformed_json_is_standard_error" time="0.013" /><testcase classname="api.test_http" name="test_f_api_006_upload_list_content_download_byte_equality" time="0.053" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[a.exe-text]" time="0.017" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[.env-secret]" time="0.023" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-\xff]" time="0.080" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-\xc3(]" time="0.146" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-a\x00b]" time="0.046" /><testcase classname="api.test_http" name="test_f_api_008_eleven_uploads_rejected" time="0.020" /><testcase classname="api.test_http" name="test_f_api_009_single_file_over_20_mib_rejected" time="0.061" /><testcase classname="api.test_http" name="test_f_api_010_same_name_uploads_are_distinct" time="0.032" /><testcase classname="api.test_http" name="test_f_api_011_rename_and_blank_rejection" time="0.015" /></testsuite></testsuites>

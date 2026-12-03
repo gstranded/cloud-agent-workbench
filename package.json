@@ -1,0 +1,18 @@
+{
+  "name": "cloud-agent-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "setup": "npm --prefix contracts ci && npm --prefix contracts run build && npm --prefix backend ci && npm --prefix frontend ci",
+    "build": "npm --prefix contracts run build && npm --prefix backend run build && npm --prefix frontend run build",
+    "typecheck": "npm --prefix contracts run build && npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "test": "npm --prefix contracts run build && npm --prefix backend test",
+    "check": "npm run check:boundaries && npm run typecheck && npm test",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up --build -d"
+  }
+}

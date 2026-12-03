@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": { "@cloud-agent/contracts": ["../contracts/src/index.ts"] }
+  },
+  "include": ["support/**/*.ts", "unit/**/*.ts", "implementation.ts", "serve-fixture.ts"]
+}

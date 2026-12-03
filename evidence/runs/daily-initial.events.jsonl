@@ -1,0 +1,8 @@
+{"runId":"run_4cf9a073f95b43f2","seq":1,"type":"run.queued","payload":{"retryOf":null,"resetThread":false,"activeRuns":1,"maxConcurrentRuns":2},"createdAt":"2026-12-03T08:17:55.824Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":2,"type":"run.started","payload":{"queueMs":2,"resumingThread":false},"createdAt":"2026-12-03T08:17:55.825Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":3,"type":"thread.bound","payload":{"threadId":"01a23afb-46f2-76b0-aa40-5358205a3008"},"createdAt":"2026-12-03T08:17:55.983Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":4,"type":"diagnostic.warning","payload":{"id":"item_0","message":"Model metadata for `linext-5.3-luna` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."},"createdAt":"2026-12-03T08:17:55.988Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":5,"type":"run.started","payload":{},"createdAt":"2026-12-03T08:17:56.006Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":6,"type":"run.error","payload":{"message":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","stage":"model_api","code":"UPSTREAM_API_ERROR","fatal":true},"createdAt":"2026-12-03T08:17:57.247Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":7,"type":"run.error","payload":{"message":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","stage":"model_api","code":"UPSTREAM_API_ERROR","fatal":true},"createdAt":"2026-12-03T08:17:57.258Z"}
+{"runId":"run_4cf9a073f95b43f2","seq":8,"type":"run.finished","payload":{"status":"failed","exitCode":1,"errorCode":"UPSTREAM_API_ERROR","errorStage":"model_api","errorMessage":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","execMs":1443,"collectMs":6,"hasThread":true},"createdAt":"2026-12-03T08:17:57.277Z"}

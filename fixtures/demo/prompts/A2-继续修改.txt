@@ -1,0 +1,7 @@
+继续修改刚才的 CSV 质检工具，沿用当前 code/index.html 和上轮的数据规则。
+
+新增“导出异常行 CSV”按钮：只有检查完成且存在异常行时才启用，点击后通过离线 Blob 下载 anomalies.csv。固定表头为 original_line,id,date,category,amount,note,reason；每个异常原始行只导出一次，字段保留原始内容，reason 用上轮原因代码、多项以分号分隔。按 original_line 升序排列，并正确转义逗号和双引号。
+
+保留原来的上传、粘贴、统计、空值检查和明细展示。修改后请用同一份 inputs/sample.csv 重新核对金额与异常行，验证导出CSV可以被标准CSV解析器读回。更新 code/README.md，写清新增功能和实际检查范围。不要修改 inputs/ 中的原材料；有浏览器工具再做点击测试，没有则明确说明。
+
+完成后告诉我本轮改动和验证结果。

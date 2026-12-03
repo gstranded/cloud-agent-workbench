@@ -1,0 +1,10 @@
+item_id,title,owner,status,priority,due_date,notes
+WI-001,Codex CLI 代理协议适配与探针验证,周航,done,P0,2026-12-03,已完成 Turn 1 与 resume 实测
+WI-002,Docker Compose 干净构建与健康检查验证,周航,in_progress,P0,2026-12-03,需在今天完成双容器验收
+WI-003,暖调极简编辑风三栏界面主体开发,陈静,done,P0,2026-12-03,已完成核心组件开发
+WI-004,THREAD_CORRUPTED 异常恢复提示文案定稿,,blocked,P1,,阻塞于 UX 文案未定且负责人未明确
+WI-005,离线 CSV 检查工具两轮交互演示与独立核对,韩雪,todo,P0,2026-12-03,今天内完成双轮实测与导出验证
+WI-006,Nginx 110 MiB 批量上传边界压测,韩雪,blocked,P1,,待补齐压测脚本且截止日期未敲定
+WI-007,前端窄屏抽屉切换与预览弹窗细节打磨,陈静,in_progress,P1,2026-12-05,本周内完成
+WI-008,公开仓库 README 与实测验证证据归档,,todo,P0,2026-12-06,本周内完成但负责人待确认
+WI-009,多租户独立执行容器架构预研,,todo,P2,,远期评估暂无排期与负责人
