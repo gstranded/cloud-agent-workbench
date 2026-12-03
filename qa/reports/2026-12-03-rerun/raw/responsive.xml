@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="17.202" timestamp="2026-12-03T16:26:14.278735+08:00" hostname="K67GR2HN24"><testcase classname="browser.test_workbench" name="test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]" time="13.194"><failure message="AssertionError: 任务输入所在主栏被两侧栏挤没：{'x': 264, 'y': 0, 'width': 0, 'height': 844}&#10;assert ({'height': 844, 'width': 0, 'x': 264, 'y': 0} is not None and 0 &gt; 0)">workbench = &lt;Page url='http://127.0.0.1:5174/'&gt;, width = 390, height = 844
+
+    @pytest.mark.parametrize("width,height", [(390, 844), (768, 1024), (1440, 900)])
+    def test_f_ui_007_responsive_layout_has_no_horizontal_overflow(workbench, width, height):
+        page = workbench
+        page.set_viewport_size({"width": width, "height": height})
+        main = page.locator("main").bounding_box()
+&gt;       assert main is not None and main["width"] &gt; 0, f"任务输入所在主栏被两侧栏挤没：{main}"
+E       AssertionError: 任务输入所在主栏被两侧栏挤没：{'x': 264, 'y': 0, 'width': 0, 'height': 844}
+E       assert ({'height': 844, 'width': 0, 'x': 264, 'y': 0} is not None and 0 &gt; 0)
+
+browser/test_workbench.py:83: AssertionError</failure></testcase><testcase classname="browser.test_workbench" name="test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]" time="1.235" /><testcase classname="browser.test_workbench" name="test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]" time="2.302" /></testsuite></testsuites>

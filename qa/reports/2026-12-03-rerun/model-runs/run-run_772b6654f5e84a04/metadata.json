@@ -1,0 +1,111 @@
+{
+  "run": {
+    "id": "run_772b6654f5e84a04",
+    "sessionId": "sess_29c22bb01eb844d6",
+    "userMessageId": "msg_c21a83877e4f4521",
+    "requestId": "aec84be9a10746d18d906ca08d305fee",
+    "message": "创建 outputs/download.txt，内容严格为 downloaded-ok。",
+    "fileIds": [],
+    "status": "cancelled",
+    "retryOf": null,
+    "cancelRequestedAt": "2026-12-03T08:25:54.589Z",
+    "createdAt": "2026-12-03T08:25:09.460Z",
+    "startedAt": "2026-12-03T08:25:37.425Z",
+    "finishedAt": "2026-12-03T08:25:54.618Z",
+    "queueMs": 27965,
+    "execMs": 17179,
+    "collectMs": 8,
+    "exitCode": null,
+    "errorCode": null,
+    "errorStage": null,
+    "errorMessage": null,
+    "usage": null
+  },
+  "files": [
+    {
+      "id": "file_8658471073d74f2e",
+      "sessionId": "sess_29c22bb01eb844d6",
+      "runId": null,
+      "kind": "workspace",
+      "relativePath": "outputs/download.txt",
+      "displayName": "download.txt",
+      "mime": "text/plain; charset=utf-8",
+      "size": 13,
+      "sha256": "9a5ac869765af1e27183d551d6adadd76d215a919581d7569be666c883f5d6a3",
+      "completeness": "complete",
+      "createdAt": "2026-12-03T08:25:54.711Z"
+    },
+    {
+      "id": "file_b35865d9526e4925",
+      "sessionId": "sess_29c22bb01eb844d6",
+      "runId": "run_772b6654f5e84a04",
+      "kind": "artifact_zip",
+      "relativePath": "artifacts.zip",
+      "displayName": "artifacts.zip",
+      "mime": "application/zip",
+      "size": 169,
+      "sha256": "4e99887ca9d0c67f5290e95be919ec35d7462b4212fa9b92390494d3ecaa54f1",
+      "completeness": "partial",
+      "createdAt": "2026-12-03T08:25:54.610Z"
+    },
+    {
+      "id": "file_8b86c83914384639",
+      "sessionId": "sess_29c22bb01eb844d6",
+      "runId": "run_772b6654f5e84a04",
+      "kind": "artifact_output",
+      "relativePath": "outputs/download.txt",
+      "displayName": "download.txt",
+      "mime": "text/plain; charset=utf-8",
+      "size": 13,
+      "sha256": "9a5ac869765af1e27183d551d6adadd76d215a919581d7569be666c883f5d6a3",
+      "completeness": "partial",
+      "createdAt": "2026-12-03T08:25:54.610Z"
+    }
+  ],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_c21a83877e4f4521",
+        "sessionId": "sess_29c22bb01eb844d6",
+        "runId": "run_772b6654f5e84a04",
+        "role": "user",
+        "content": "创建 outputs/download.txt，内容严格为 downloaded-ok。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:25:09.460Z"
+      },
+      {
+        "id": "msg_7d756b7cf3a04a44",
+        "sessionId": "sess_29c22bb01eb844d6",
+        "runId": "run_772b6654f5e84a04",
+        "role": "assistant",
+        "content": "Now verifying byte-exact content:",
+        "deliveryStatus": "partial",
+        "createdAt": "2026-12-03T08:25:54.617Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_772b6654f5e84a04",
+        "sessionId": "sess_29c22bb01eb844d6",
+        "userMessageId": "msg_c21a83877e4f4521",
+        "requestId": "aec84be9a10746d18d906ca08d305fee",
+        "message": "创建 outputs/download.txt，内容严格为 downloaded-ok。",
+        "fileIds": [],
+        "status": "cancelled",
+        "retryOf": null,
+        "cancelRequestedAt": "2026-12-03T08:25:54.589Z",
+        "createdAt": "2026-12-03T08:25:09.460Z",
+        "startedAt": "2026-12-03T08:25:37.425Z",
+        "finishedAt": "2026-12-03T08:25:54.618Z",
+        "queueMs": 27965,
+        "execMs": 17179,
+        "collectMs": 8,
+        "exitCode": null,
+        "errorCode": null,
+        "errorStage": null,
+        "errorMessage": null,
+        "usage": null
+      }
+    ]
+  }
+}

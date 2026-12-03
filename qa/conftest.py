@@ -51,7 +51,8 @@ def collection(response, key):
     return data
 
 
-def poll_run(api, run_id, timeout=120):
+def poll_run(api, run_id, timeout=None):
+    timeout = timeout if timeout is not None else float(os.getenv("QA_RUN_TIMEOUT_SECONDS", "120"))
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         value = entity(api.get(f"/api/runs/{run_id}"), "run")
@@ -160,9 +161,15 @@ def completed_run(api, agent_permission):
 
 
 @pytest.fixture
-def workbench(page, qa_url):
+def workbench(page, qa_url, new_session):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    # 页面会自动选最近会话；使用QA自己的空会话，避免其他开发任务的
+    # 长连接让初次networkidle等待永远无法结束。仍通过真实API创建。
+    seed = new_session("qa-browser-seed")
+    page.add_init_script(
+        "localStorage.setItem('caw.selectedSessionId', " + json.dumps(seed["id"]) + ");"
+    )
     page.goto(os.getenv("QA_BROWSER_URL", qa_url))
     page.wait_for_load_state("networkidle")
     # 实际前端已提供测试协议；等待真实 React 页面，不注入替代 DOM。

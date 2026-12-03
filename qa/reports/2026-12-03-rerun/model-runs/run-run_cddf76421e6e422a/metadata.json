@@ -1,0 +1,62 @@
+{
+  "run": {
+    "id": "run_cddf76421e6e422a",
+    "sessionId": "sess_82736429f1804006",
+    "userMessageId": "msg_72b1c2a588304c07",
+    "requestId": "7289e62fdc63494696ee898868a0145a",
+    "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+    "fileIds": [],
+    "status": "failed",
+    "retryOf": null,
+    "cancelRequestedAt": null,
+    "createdAt": "2026-12-03T08:17:03.325Z",
+    "startedAt": "2026-12-03T08:17:03.328Z",
+    "finishedAt": "2026-12-03T08:17:05.318Z",
+    "queueMs": 3,
+    "execMs": 1977,
+    "collectMs": 2,
+    "exitCode": 1,
+    "errorCode": "UPSTREAM_API_ERROR",
+    "errorStage": "model_api",
+    "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+    "usage": null
+  },
+  "files": [],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_72b1c2a588304c07",
+        "sessionId": "sess_82736429f1804006",
+        "runId": "run_cddf76421e6e422a",
+        "role": "user",
+        "content": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:17:03.325Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_cddf76421e6e422a",
+        "sessionId": "sess_82736429f1804006",
+        "userMessageId": "msg_72b1c2a588304c07",
+        "requestId": "7289e62fdc63494696ee898868a0145a",
+        "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+        "fileIds": [],
+        "status": "failed",
+        "retryOf": null,
+        "cancelRequestedAt": null,
+        "createdAt": "2026-12-03T08:17:03.325Z",
+        "startedAt": "2026-12-03T08:17:03.328Z",
+        "finishedAt": "2026-12-03T08:17:05.318Z",
+        "queueMs": 3,
+        "execMs": 1977,
+        "collectMs": 2,
+        "exitCode": 1,
+        "errorCode": "UPSTREAM_API_ERROR",
+        "errorStage": "model_api",
+        "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+        "usage": null
+      }
+    ]
+  }
+}

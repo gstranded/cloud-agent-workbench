@@ -1,0 +1,19 @@
+id: 1
+event: run.queued
+data: {"runId":"run_4f6aae2504624403","seq":1,"type":"run.queued","payload":{"retryOf":null,"resetThread":false,"activeRuns":0,"maxConcurrentRuns":2},"createdAt":"2026-12-03T08:17:06.930Z"}
+
+id: 2
+event: run.started
+data: {"runId":"run_4f6aae2504624403","seq":2,"type":"run.started","payload":{"queueMs":2,"resumingThread":false},"createdAt":"2026-12-03T08:17:06.932Z"}
+
+id: 3
+event: run.cancel_requested
+data: {"runId":"run_4f6aae2504624403","seq":3,"type":"run.cancel_requested","payload":{"cancelRequestedAt":"2026-12-03T08:17:06.939Z"},"createdAt":"2026-12-03T08:17:06.941Z"}
+
+id: 4
+event: run.finished
+data: {"runId":"run_4f6aae2504624403","seq":4,"type":"run.finished","payload":{"status":"cancelled","exitCode":null,"errorCode":null,"errorStage":null,"errorMessage":null,"execMs":9,"collectMs":3,"hasThread":false},"createdAt":"2026-12-03T08:17:06.947Z"}
+
+event: done
+data: {"runId":"run_4f6aae2504624403","status":"cancelled"}
+

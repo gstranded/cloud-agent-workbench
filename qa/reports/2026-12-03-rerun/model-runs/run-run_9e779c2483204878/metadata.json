@@ -1,0 +1,93 @@
+{
+  "run": {
+    "id": "run_9e779c2483204878",
+    "sessionId": "sess_be92802863bc417b",
+    "userMessageId": "msg_997141ea344f4d56",
+    "requestId": "7a8e84c1d9034279877dc100de89f7d5",
+    "message": "读取附件 transactions.csv。使用精确十进制计算总额，创建 outputs/summary.json，结构为 {\"rowCount\":整数,\"total\":\"金额两位小数\",\"categories\":{\"餐饮\":\"两位小数\",\"交通\":\"两位小数\",\"房租\":\"两位小数\",\"娱乐\":\"两位小数\"}}。逐行处理，不估算。",
+    "fileIds": [
+      "file_3f7d4b0b570d4a83"
+    ],
+    "status": "failed",
+    "retryOf": null,
+    "cancelRequestedAt": null,
+    "createdAt": "2026-12-03T08:17:07.093Z",
+    "startedAt": "2026-12-03T08:17:07.095Z",
+    "finishedAt": "2026-12-03T08:17:08.543Z",
+    "queueMs": 2,
+    "execMs": 1440,
+    "collectMs": 5,
+    "exitCode": 1,
+    "errorCode": "UPSTREAM_API_ERROR",
+    "errorStage": "model_api",
+    "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+    "usage": null
+  },
+  "files": [
+    {
+      "id": "file_ec29c4efa7d4413a",
+      "sessionId": "sess_be92802863bc417b",
+      "runId": null,
+      "kind": "workspace",
+      "relativePath": "inputs/transactions.csv",
+      "displayName": "transactions.csv",
+      "mime": "text/csv; charset=utf-8",
+      "size": 198,
+      "sha256": "b9227e5b221c6a0b5e20384ac043e339a269e3631bb314f6e3c4de0fdf7f80b0",
+      "completeness": "complete",
+      "createdAt": "2026-12-03T08:17:08.560Z"
+    },
+    {
+      "id": "file_3f7d4b0b570d4a83",
+      "sessionId": "sess_be92802863bc417b",
+      "runId": null,
+      "kind": "input",
+      "relativePath": "inputs/transactions.csv",
+      "displayName": "transactions.csv",
+      "mime": "text/csv; charset=utf-8",
+      "size": 198,
+      "sha256": "b9227e5b221c6a0b5e20384ac043e339a269e3631bb314f6e3c4de0fdf7f80b0",
+      "completeness": "complete",
+      "createdAt": "2026-12-03T08:17:07.086Z"
+    }
+  ],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_997141ea344f4d56",
+        "sessionId": "sess_be92802863bc417b",
+        "runId": "run_9e779c2483204878",
+        "role": "user",
+        "content": "读取附件 transactions.csv。使用精确十进制计算总额，创建 outputs/summary.json，结构为 {\"rowCount\":整数,\"total\":\"金额两位小数\",\"categories\":{\"餐饮\":\"两位小数\",\"交通\":\"两位小数\",\"房租\":\"两位小数\",\"娱乐\":\"两位小数\"}}。逐行处理，不估算。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:17:07.093Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_9e779c2483204878",
+        "sessionId": "sess_be92802863bc417b",
+        "userMessageId": "msg_997141ea344f4d56",
+        "requestId": "7a8e84c1d9034279877dc100de89f7d5",
+        "message": "读取附件 transactions.csv。使用精确十进制计算总额，创建 outputs/summary.json，结构为 {\"rowCount\":整数,\"total\":\"金额两位小数\",\"categories\":{\"餐饮\":\"两位小数\",\"交通\":\"两位小数\",\"房租\":\"两位小数\",\"娱乐\":\"两位小数\"}}。逐行处理，不估算。",
+        "fileIds": [
+          "file_3f7d4b0b570d4a83"
+        ],
+        "status": "failed",
+        "retryOf": null,
+        "cancelRequestedAt": null,
+        "createdAt": "2026-12-03T08:17:07.093Z",
+        "startedAt": "2026-12-03T08:17:07.095Z",
+        "finishedAt": "2026-12-03T08:17:08.543Z",
+        "queueMs": 2,
+        "execMs": 1440,
+        "collectMs": 5,
+        "exitCode": 1,
+        "errorCode": "UPSTREAM_API_ERROR",
+        "errorStage": "model_api",
+        "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+        "usage": null
+      }
+    ]
+  }
+}

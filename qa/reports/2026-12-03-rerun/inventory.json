@@ -1,0 +1,1990 @@
+{
+  "automatedDiscovered": 205,
+  "unit": {
+    "totals": {
+      "tests": 148,
+      "pass": 148,
+      "fail": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "id": "U-CLI-001",
+        "description": "凭据缺失明确报告未配置 (114.201083ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-002",
+        "description": "凭据齐全且 model/provider 可查询 (2.691167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-003",
+        "description": "配置不含明文密钥并禁用远端工具 (2.504375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-004",
+        "description": "初始化目录只保存配置，不能创建 auth.json (2.811709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-005",
+        "description": "首轮 exec 用 cwd、独立 CODEX_HOME 和 stdin (2.544709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-006",
+        "description": "resume 指定 thread，不能使用 -C/--last (1.540958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-007",
+        "description": "两会话调用环境互不覆盖 (1.3545ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-008",
+        "description": "精确密钥及 Authorization 不进入公开事件 (1.650792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-009",
+        "description": "归一化 线程绑定 (1.266333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-010",
+        "description": "归一化 轮次开始 (2.404875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-011",
+        "description": "归一化 最终消息 (2.286667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-012",
+        "description": "归一化 工具开始 (2.770208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-013",
+        "description": "归一化 工具完成 (2.388833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-014",
+        "description": "归一化 工作区变化 (1.23725ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-015",
+        "description": "归一化 轮次完成 (0.794667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-016",
+        "description": "归一化 元数据告警 (1.485375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-017",
+        "description": "归一化 致命轮次失败 (2.241ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-018",
+        "description": "归一化 顶层错误 (2.49075ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-019",
+        "description": "工具非零退出不是 Agent 致命失败 (0.803708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-020",
+        "description": "缺字段/非法对象 1 不使适配器崩溃 (0.653084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-021",
+        "description": "缺字段/非法对象 2 不使适配器崩溃 (0.622542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-022",
+        "description": "缺字段/非法对象 3 不使适配器崩溃 (0.611167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-023",
+        "description": "缺字段/非法对象 4 不使适配器崩溃 (0.847458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-024",
+        "description": "缺字段/非法对象 5 不使适配器崩溃 (1.349542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-025",
+        "description": "缺字段/非法对象 6 不使适配器崩溃 (1.440167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-026",
+        "description": "缺字段/非法对象 7 不使适配器崩溃 (2.4515ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-027",
+        "description": "未知事件不误判为完成或致命错误 (1.106417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CLI-028",
+        "description": "事件 payload 中的真实配置密钥也被脱敏 (1.110459ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-001",
+        "description": "创建会话初始化工作区且不启动模型 (82.601792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-002",
+        "description": "重复完全相同请求返回同一 run 和一条用户消息 (9.297333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-003",
+        "description": "相同 requestId 不同内容返回 409 冲突 (8.150375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-004",
+        "description": "同会话新请求忙时拒绝且不留下消息 (7.695833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-005",
+        "description": "默认两个槽，第三会话排队并自动接续 (21.32325ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-006",
+        "description": "配置一个槽保持 FIFO (32.425708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-007",
+        "description": "queued 取消后不启动 runner (9.971208ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-008",
+        "description": "running 取消触发 AbortSignal 且保存 partial (30.761375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-009",
+        "description": "exit 非零 最终不显示成功 (29.292416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-010",
+        "description": "无完成事件 最终不显示成功 (29.921583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-011",
+        "description": "致命事件 最终不显示成功 (31.635917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-012",
+        "description": "整体超时 最终不显示成功 (45.523375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-013",
+        "description": "成功收集成果后落终态并有真实阶段耗时 (64.744417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-014",
+        "description": "下一轮显式 resume 已绑定线程并保持工作区 (84.411833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-015",
+        "description": "缺配置可建会话和查历史，不能伪造执行成功 (18.771042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-016",
+        "description": "活跃会话删除被拒绝，终态后可删除目录和记录 (33.929458ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-017",
+        "description": "外会话附件不能引用 (16.693875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-018",
+        "description": "取消终态请求不会改写成功记录 (38.36375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-019",
+        "description": "重试生成新 run 但复用原用户消息 (49.708042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-APP-020",
+        "description": "显式 resetThread 保持工作区并采用首轮 exec (44.486166ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-001",
+        "description": "API v1 与六个状态保持已冻结契约 (0.569958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-002",
+        "description": "queued 活跃/终态互斥 (0.059542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-003",
+        "description": "running 活跃/终态互斥 (0.035708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-004",
+        "description": "succeeded 活跃/终态互斥 (0.030083ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-005",
+        "description": "failed 活跃/终态互斥 (0.033416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-006",
+        "description": "cancelled 活跃/终态互斥 (0.028917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-CON-007",
+        "description": "interrupted 活跃/终态互斥 (0.02975ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-001",
+        "description": "缺实现明确 SKIP，不能记成通过 (162.537875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-002",
+        "description": "严格模式缺实现必须非零退出 (160.744ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-QA-003",
+        "description": "已配置 adapter 导入失败不能被掩盖为 SKIP (169.11275ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-001",
+        "description": "会话字段、空列表与未知 ID (111.858625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-002",
+        "description": "重复 sessionId 不覆盖既有记录 (7.881042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-003",
+        "description": "重命名保留线程、更新时间与中文 (8.95525ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-004",
+        "description": "线程绑定和显式清空 (7.76275ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-005",
+        "description": "排序按最近更新时间，查询不串会话 (9.194291ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-006",
+        "description": "run 和 userMessage 原子写入 (9.825375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-007",
+        "description": "同会话 queued 冲突后不留下用户消息 (10.160417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-008",
+        "description": "同会话 running 仍占据唯一活跃槽 (8.494292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-009",
+        "description": "不同会话可以各有一个活跃任务 (7.648334ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-010",
+        "description": "相同 requestId 在不同会话互不冲突 (8.741875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-011",
+        "description": "终态后重复 requestId 仍由幂等唯一键拒绝 (8.17275ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-012",
+        "description": "不存在会话的写入失败且无孤儿 run (6.483917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-013",
+        "description": "FIFO 使用时间顺序而非插入顺序 (8.270667ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-014",
+        "description": "相同时间的 FIFO 使用稳定 ID (9.822584ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-015",
+        "description": "领取计算排队时长且不可重复领取 (8.439875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-016",
+        "description": "时钟回拨不产生负排队时长 (8.397166ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-017",
+        "description": "queued 取消立即终态且不能领取 (8.670792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-018",
+        "description": "running 取消只请求停止，保持第一次时间 (13.96125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-019",
+        "description": "取消与成功竞态最终不误报成功 (8.071417ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-020",
+        "description": "终态取消幂等，未知任务返回 null (8.922625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-021",
+        "description": "错误阶段、用量与三阶段时间保持 (7.668084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-022",
+        "description": "重试复用原用户消息，轮次不重复 (7.345125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-023",
+        "description": "助手 partial 消息与 user 消息顺序保持 (9.140583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-024",
+        "description": "事件递增、深层 payload 保真、after 为排除游标 (7.456ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-025",
+        "description": "分页读取超过单页的全量事件无漏项 (54.109916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-026",
+        "description": "每个 run 的事件序号独立，未知 run 不能追加 (8.492125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-027",
+        "description": "替换 workspace 清单保留输入和不可变成果 (8.433292ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-028",
+        "description": "失败的文件批量写入事务整体回滚 (8.807416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-029",
+        "description": "重启只标记 running，保留 queued 和终态 (18.22325ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-030",
+        "description": "删除级联 run/messages/events/files，不影响其他会话 (8.096291ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-031",
+        "description": "关闭重开后 thread、run、事件和文件仍存在 (12.025916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-DB-032",
+        "description": "两个数据库连接领取不会重复领取同一 run (8.471542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-001",
+        "description": "真实子进程正常完成并汇总结果 (160.269958ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-002",
+        "description": "跨 chunk/UTF-8 字符及 CRLF 不丢字 (580.239542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-003",
+        "description": "末尾无换行的 JSONL 仍处理 (89.975542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-004",
+        "description": "空行不会导致协议失败 (71.728583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-005",
+        "description": "非法 JSON 必须作为协议故障或明确诊断 (67.003583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-006",
+        "description": "exit 0 但无 turn.completed 不标完成 (57.114333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-007",
+        "description": "已收到完成事件但非零退出保留非零值 (56.715916ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-008",
+        "description": "turn.failed 是致命失败 (55.081416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-009",
+        "description": "metadata warning 不使成功任务失败 (63.717584ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-010",
+        "description": "stderr 在结果返回前脱敏 (66.3285ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-011",
+        "description": "大量 stderr 不死锁且采集有上限 (65.042375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-012",
+        "description": "超过 1 MiB 的单行不能无界缓存 (64.745167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-013",
+        "description": "整体超时能够结束挂起子进程 (355.910917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-014",
+        "description": "主动取消挂起子进程 (305.437167ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-015",
+        "description": "忽略 SIGTERM 的进程升级 SIGKILL 后退出 (407.405791ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-016",
+        "description": "取消同时回收孙进程，避免只杀父 PID (309.853125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-017",
+        "description": "prompt 经 stdin 保留特殊字符和换行 (48.58325ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-018",
+        "description": "参数 shell 元字符作为文本，不触发外部命令 (61.479792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-RUN-019",
+        "description": "不存在的可执行文件返回可诊断失败 (2.100125ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-001",
+        "description": "初始化目录与 AGENTS 约定，重复初始化不覆盖 (314.946ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-002",
+        "description": "两会话 workspace 和 CODEX_HOME 不同 (31.0755ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-003",
+        "description": "拒绝非法 sessionId \"../escape\" (11.109875ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-004",
+        "description": "拒绝非法 sessionId \"/tmp/escape\" (11.876791ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-005",
+        "description": "拒绝非法 sessionId \"a/b\" (17.763625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-006",
+        "description": "拒绝非法 sessionId \"a\\\\b\" (9.872ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-007",
+        "description": "拒绝非法 sessionId \"\" (9.633833ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-008",
+        "description": "拒绝非法 sessionId \"..\" (10.815542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-009",
+        "description": "中文 UTF-8 上传、大小和 SHA256 逐字节一致 (23.003583ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-010",
+        "description": "同名上传两个不同材料都保留 (15.798209ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-011",
+        "description": "空批次拒绝，空文本文件允许 (14.4665ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-012",
+        "description": "10 个材料允许，11 个拒绝且不留下文件 (41.714041ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-013",
+        "description": "20 MiB 允许，超过一字节拒绝 (69.705042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-014",
+        "description": "会话累计恰好 100 MiB 允许，超过一字节拒绝 (14.447708ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-015",
+        "description": "单批超过 100 MiB 拒绝，不能把单文件限额当批限额 (44.92975ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-016",
+        "description": "拒绝非法 UTF-8/二进制样本 1 (11.730917ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-017",
+        "description": "拒绝非法 UTF-8/二进制样本 2 (10.620291ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-018",
+        "description": "拒绝非法 UTF-8/二进制样本 3 (12.639625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-019",
+        "description": "拒绝非法 UTF-8/二进制样本 4 (10.25525ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-020",
+        "description": "首版拒绝 a.exe (8.897959ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-021",
+        "description": "首版拒绝 a.pdf (10.835709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-022",
+        "description": "首版拒绝 .env (15.094709ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-023",
+        "description": "首版拒绝 private.pem (9.552ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-024",
+        "description": "上传路径名拒绝或安全清洗，不能写出工作区 (16.737084ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-025",
+        "description": "批内后一个非法材料不能留下前一个材料 (31.925042ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-026",
+        "description": "回滚新上传不删除旧材料 (22.11225ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-027",
+        "description": "扫描排除隐藏文件、凭据、依赖和符号链接 (26.369375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-028",
+        "description": "文件解析拒绝越界路径 \"../../outside.txt\" (9.986ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-029",
+        "description": "文件解析拒绝越界路径 \"/etc/passwd\" (10.462792ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-030",
+        "description": "文件解析拒绝越界路径 \"..\\\\outside.txt\" (9.736625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-031",
+        "description": "文件解析拒绝越界路径 \"bad\\u0000.txt\" (8.814333ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-032",
+        "description": "直接及中间目录 symlink 越界均拒绝 (23.8655ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-033",
+        "description": "成果快照覆盖 code、outputs 和根目录成果 (60.782959ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-034",
+        "description": "两轮快照不可变，工作区后续修改不污染旧轮 (33.050625ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-035",
+        "description": "失败/取消的部分成果全部标记 partial (545.98925ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-036",
+        "description": "ZIP 实际解压核对内容并排除 inputs、凭据、依赖 (295.009542ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-037",
+        "description": "预览 512 KiB 截断标记准确，完整文件可读取 (20.024416ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-038",
+        "description": "删除会话幂等且保留另一会话 (47.381375ms)",
+        "status": "passed"
+      },
+      {
+        "id": "U-FS-039",
+        "description": "启动清理孤儿目录，仅保留数据库已有会话 (43.657417ms)",
+        "status": "passed"
+      }
+    ]
+  },
+  "pythonDiscovered": [
+    "api/test_http.py::test_f_api_001_health_schema_and_no_secret",
+    "api/test_http.py::test_f_api_002_create_list_history_and_delete",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+    "api/test_http.py::test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+    "api/test_http.py::test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+    "api/test_http.py::test_f_api_005_malformed_json_is_standard_error",
+    "api/test_http.py::test_f_api_006_upload_list_content_download_byte_equality",
+    "api/test_http.py::test_f_api_007_invalid_upload_rejected[a.exe-text]",
+    "api/test_http.py::test_f_api_007_invalid_upload_rejected[.env-secret]",
+    "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+    "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+    "api/test_http.py::test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+    "api/test_http.py::test_f_api_008_eleven_uploads_rejected",
+    "api/test_http.py::test_f_api_009_single_file_over_20_mib_rejected",
+    "api/test_http.py::test_f_api_010_same_name_uploads_are_distinct",
+    "api/test_http.py::test_f_api_011_rename_and_blank_rejection",
+    "api/test_http.py::test_f_api_012_idempotency_and_payload_conflict",
+    "api/test_http.py::test_f_api_013_foreign_attachment_rejected",
+    "api/test_http.py::test_f_api_014_real_file_correctness_and_usage",
+    "api/test_http.py::test_f_api_015_sse_replay_monotonic_and_done",
+    "api/test_http.py::test_f_api_016_invalid_sse_cursor[-1]",
+    "api/test_http.py::test_f_api_016_invalid_sse_cursor[1.5]",
+    "api/test_http.py::test_f_api_016_invalid_sse_cursor[NaN]",
+    "api/test_http.py::test_f_api_016_invalid_sse_cursor[abc]",
+    "api/test_http.py::test_f_api_017_sse_cursor_max_of_header_and_query",
+    "api/test_http.py::test_f_api_018_resume_context_and_old_snapshot",
+    "api/test_http.py::test_f_api_019_cancel_idempotent_and_busy_delete",
+    "api/test_http.py::test_f_api_020_analysis_total_matches_full_input",
+    "api/test_http.py::test_f_api_021_meeting_actions_decisions_and_follow_up",
+    "browser/test_workbench.py::test_f_ui_001_initial_layout_and_no_console_exception[chromium]",
+    "browser/test_workbench.py::test_f_ui_002_create_session_from_button[chromium]",
+    "browser/test_workbench.py::test_f_ui_003_empty_message_cannot_submit[chromium]",
+    "browser/test_workbench.py::test_f_ui_004_drafts_isolated_by_session[chromium]",
+    "browser/test_workbench.py::test_f_ui_005_upload_chinese_filename[chromium]",
+    "browser/test_workbench.py::test_f_ui_006_unsupported_file_has_readable_error[chromium]",
+    "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]",
+    "browser/test_workbench.py::test_f_ui_008_session_titles_do_not_execute_html[chromium]",
+    "browser/test_workbench.py::test_f_ui_009_real_send_refresh_and_result[chromium]",
+    "browser/test_workbench.py::test_f_ui_010_download_contains_actual_result[chromium]",
+    "browser/test_workbench.py::test_f_ui_011_html_preview_sandbox_and_csp[chromium]",
+    "browser/test_workbench.py::test_f_ui_012_page_close_does_not_cancel_task[chromium]",
+    "browser/test_workbench.py::test_f_ui_013_upload_analyze_preview_and_download[chromium]",
+    "browser/test_workbench.py::test_f_ui_014_csv_preview_quotes_newlines_clipping_and_full_download[chromium]",
+    "browser/test_workbench.py::test_f_ui_015_markdown_preview_preserves_text_without_script_execution[chromium]",
+    "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]",
+    "browser/test_workbench.py::test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]"
+  ],
+  "executions": [
+    {
+      "label": "api-live",
+      "junit": "qa/reports/2026-12-03-rerun/raw/api-live.xml",
+      "cases": [
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_001_health_schema_and_no_secret",
+          "status": "passed",
+          "timeSeconds": 0.904
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_002_create_list_history_and_delete",
+          "status": "passed",
+          "timeSeconds": 0.068
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+          "status": "passed",
+          "timeSeconds": 0.008
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+          "status": "passed",
+          "timeSeconds": 0.007
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+          "status": "passed",
+          "timeSeconds": 0.005
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+          "status": "passed",
+          "timeSeconds": 0.006
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+          "status": "passed",
+          "timeSeconds": 0.005
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+          "status": "passed",
+          "timeSeconds": 0.005
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+          "status": "passed",
+          "timeSeconds": 0.03
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+          "status": "passed",
+          "timeSeconds": 0.031
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+          "status": "passed",
+          "timeSeconds": 0.033
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+          "status": "passed",
+          "timeSeconds": 0.033
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+          "status": "passed",
+          "timeSeconds": 0.03
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+          "status": "passed",
+          "timeSeconds": 0.045
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+          "status": "passed",
+          "timeSeconds": 0.036
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+          "status": "passed",
+          "timeSeconds": 0.054
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_005_malformed_json_is_standard_error",
+          "status": "passed",
+          "timeSeconds": 0.199
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_006_upload_list_content_download_byte_equality",
+          "status": "passed",
+          "timeSeconds": 0.281
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[a.exe-text]",
+          "status": "passed",
+          "timeSeconds": 0.068
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[.env-secret]",
+          "status": "passed",
+          "timeSeconds": 0.079
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+          "status": "passed",
+          "timeSeconds": 0.049
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+          "status": "passed",
+          "timeSeconds": 0.05
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+          "status": "passed",
+          "timeSeconds": 0.057
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_008_eleven_uploads_rejected",
+          "status": "passed",
+          "timeSeconds": 0.044
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_009_single_file_over_20_mib_rejected",
+          "status": "passed",
+          "timeSeconds": 2.117
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_010_same_name_uploads_are_distinct",
+          "status": "passed",
+          "timeSeconds": 1.165
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_012_idempotency_and_payload_conflict",
+          "status": "failed",
+          "timeSeconds": 2.876,
+          "message": "AssertionError: {'cancelRequestedAt': None, 'collectMs': 9, 'createdAt': '2026-12-03T08:17:00.154Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed"
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_013_foreign_attachment_rejected",
+          "status": "passed",
+          "timeSeconds": 0.102
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_014_real_file_correctness_and_usage",
+          "status": "error",
+          "timeSeconds": 2.092,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_015_sse_replay_monotonic_and_done",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_016_invalid_sse_cursor[-1]",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_016_invalid_sse_cursor[1.5]",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_016_invalid_sse_cursor[NaN]",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_016_invalid_sse_cursor[abc]",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_017_sse_cursor_max_of_header_and_query",
+          "status": "error",
+          "timeSeconds": 0.0,
+          "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\""
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_018_resume_context_and_old_snapshot",
+          "status": "failed",
+          "timeSeconds": 1.472,
+          "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed"
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_019_cancel_idempotent_and_busy_delete",
+          "status": "passed",
+          "timeSeconds": 0.152
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_020_analysis_total_matches_full_input",
+          "status": "failed",
+          "timeSeconds": 1.511,
+          "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed"
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_021_meeting_actions_decisions_and_follow_up",
+          "status": "failed",
+          "timeSeconds": 1.78,
+          "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed"
+        }
+      ],
+      "totals": {
+        "passed": 28,
+        "failed": 4,
+        "error": 7
+      }
+    },
+    {
+      "label": "api-basic-final",
+      "junit": "qa/reports/2026-12-03-rerun/raw/api-basic.xml",
+      "cases": [
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_001_health_schema_and_no_secret",
+          "status": "passed",
+          "timeSeconds": 0.092
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_002_create_list_history_and_delete",
+          "status": "passed",
+          "timeSeconds": 0.053
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+          "status": "passed",
+          "timeSeconds": 0.006
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+          "status": "passed",
+          "timeSeconds": 0.007
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+          "status": "passed",
+          "timeSeconds": 0.009
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+          "status": "passed",
+          "timeSeconds": 0.016
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+          "status": "passed",
+          "timeSeconds": 0.01
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+          "status": "passed",
+          "timeSeconds": 0.014
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+          "status": "passed",
+          "timeSeconds": 0.05
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+          "status": "passed",
+          "timeSeconds": 0.039
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+          "status": "passed",
+          "timeSeconds": 0.032
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+          "status": "passed",
+          "timeSeconds": 0.036
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+          "status": "passed",
+          "timeSeconds": 0.032
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+          "status": "passed",
+          "timeSeconds": 0.027
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+          "status": "passed",
+          "timeSeconds": 0.023
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+          "status": "passed",
+          "timeSeconds": 0.021
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_005_malformed_json_is_standard_error",
+          "status": "passed",
+          "timeSeconds": 0.023
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_006_upload_list_content_download_byte_equality",
+          "status": "passed",
+          "timeSeconds": 0.052
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[a.exe-text]",
+          "status": "passed",
+          "timeSeconds": 0.027
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[.env-secret]",
+          "status": "passed",
+          "timeSeconds": 0.027
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+          "status": "passed",
+          "timeSeconds": 0.026
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+          "status": "passed",
+          "timeSeconds": 0.026
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+          "status": "passed",
+          "timeSeconds": 0.029
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_008_eleven_uploads_rejected",
+          "status": "passed",
+          "timeSeconds": 0.034
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_009_single_file_over_20_mib_rejected",
+          "status": "passed",
+          "timeSeconds": 0.81
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_010_same_name_uploads_are_distinct",
+          "status": "passed",
+          "timeSeconds": 0.092
+        },
+        {
+          "class": "api.test_http",
+          "name": "test_f_api_011_rename_and_blank_rejection",
+          "status": "passed",
+          "timeSeconds": 0.041
+        }
+      ],
+      "totals": {
+        "passed": 27
+      }
+    },
+    {
+      "label": "browser-basic",
+      "junit": "qa/reports/2026-12-03-rerun/raw/browser-basic.xml",
+      "cases": [
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_001_initial_layout_and_no_console_exception[chromium]",
+          "status": "passed",
+          "timeSeconds": 3.299
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_002_create_session_from_button[chromium]",
+          "status": "passed",
+          "timeSeconds": 1.64
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_003_empty_message_cannot_submit[chromium]",
+          "status": "passed",
+          "timeSeconds": 1.703
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_004_drafts_isolated_by_session[chromium]",
+          "status": "passed",
+          "timeSeconds": 2.309
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_005_upload_chinese_filename[chromium]",
+          "status": "passed",
+          "timeSeconds": 3.437
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_006_unsupported_file_has_readable_error[chromium]",
+          "status": "passed",
+          "timeSeconds": 3.854
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]",
+          "status": "passed",
+          "timeSeconds": 1.631
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_008_session_titles_do_not_execute_html[chromium]",
+          "status": "passed",
+          "timeSeconds": 2.164
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_014_csv_preview_quotes_newlines_clipping_and_full_download[chromium]",
+          "status": "passed",
+          "timeSeconds": 2.381
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_015_markdown_preview_preserves_text_without_script_execution[chromium]",
+          "status": "passed",
+          "timeSeconds": 2.566
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]",
+          "status": "passed",
+          "timeSeconds": 1.04
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]",
+          "status": "passed",
+          "timeSeconds": 1.245
+        }
+      ],
+      "totals": {
+        "passed": 12
+      }
+    },
+    {
+      "label": "browser-agent",
+      "junit": "qa/reports/2026-12-03-rerun/raw/browser-agent.xml",
+      "cases": [
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_009_real_send_refresh_and_result[chromium]",
+          "status": "failed",
+          "timeSeconds": 49.426,
+          "message": "Failed: 任务 run_3cb38d62b5314a97 在 45.0s 内未结束"
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_010_download_contains_actual_result[chromium]",
+          "status": "failed",
+          "timeSeconds": 46.563,
+          "message": "Failed: 任务 run_772b6654f5e84a04 在 45.0s 内未结束"
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_011_html_preview_sandbox_and_csp[chromium]",
+          "status": "failed",
+          "timeSeconds": 46.47,
+          "message": "Failed: 任务 run_a45f7b6b6f3844aa 在 45.0s 内未结束"
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_012_page_close_does_not_cancel_task[chromium]",
+          "status": "passed",
+          "timeSeconds": 42.37
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_013_upload_analyze_preview_and_download[chromium]",
+          "status": "failed",
+          "timeSeconds": 50.554,
+          "message": "Failed: 任务 run_3f0db5b87e054046 在 45.0s 内未结束"
+        }
+      ],
+      "totals": {
+        "failed": 4,
+        "passed": 1
+      }
+    },
+    {
+      "label": "responsive-final",
+      "junit": "qa/reports/2026-12-03-rerun/raw/responsive.xml",
+      "cases": [
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]",
+          "status": "failed",
+          "timeSeconds": 13.194,
+          "message": "AssertionError: 任务输入所在主栏被两侧栏挤没：{'x': 264, 'y': 0, 'width': 0, 'height': 844}\nassert ({'height': 844, 'width': 0, 'x': 264, 'y': 0} is not None and 0 > 0)"
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]",
+          "status": "passed",
+          "timeSeconds": 1.235
+        },
+        {
+          "class": "browser.test_workbench",
+          "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]",
+          "status": "passed",
+          "timeSeconds": 2.302
+        }
+      ],
+      "totals": {
+        "failed": 1,
+        "passed": 2
+      }
+    }
+  ],
+  "latestPythonCases": [
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_001_health_schema_and_no_secret",
+      "status": "passed",
+      "timeSeconds": 0.092,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_002_create_list_history_and_delete",
+      "status": "passed",
+      "timeSeconds": 0.053,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]",
+      "status": "passed",
+      "timeSeconds": 0.006,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]",
+      "status": "passed",
+      "timeSeconds": 0.007,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]",
+      "status": "passed",
+      "timeSeconds": 0.009,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]",
+      "status": "passed",
+      "timeSeconds": 0.016,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]",
+      "status": "passed",
+      "timeSeconds": 0.01,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]",
+      "status": "passed",
+      "timeSeconds": 0.014,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload0]",
+      "status": "passed",
+      "timeSeconds": 0.05,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload1]",
+      "status": "passed",
+      "timeSeconds": 0.039,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload2]",
+      "status": "passed",
+      "timeSeconds": 0.032,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload3]",
+      "status": "passed",
+      "timeSeconds": 0.036,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload4]",
+      "status": "passed",
+      "timeSeconds": 0.032,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload5]",
+      "status": "passed",
+      "timeSeconds": 0.027,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload6]",
+      "status": "passed",
+      "timeSeconds": 0.023,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_004_invalid_run_body_rejected_before_execution[payload7]",
+      "status": "passed",
+      "timeSeconds": 0.021,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_005_malformed_json_is_standard_error",
+      "status": "passed",
+      "timeSeconds": 0.023,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_006_upload_list_content_download_byte_equality",
+      "status": "passed",
+      "timeSeconds": 0.052,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_007_invalid_upload_rejected[a.exe-text]",
+      "status": "passed",
+      "timeSeconds": 0.027,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_007_invalid_upload_rejected[.env-secret]",
+      "status": "passed",
+      "timeSeconds": 0.027,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xff]",
+      "status": "passed",
+      "timeSeconds": 0.026,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_007_invalid_upload_rejected[bad.txt-\\xc3(]",
+      "status": "passed",
+      "timeSeconds": 0.026,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_007_invalid_upload_rejected[bad.txt-a\\x00b]",
+      "status": "passed",
+      "timeSeconds": 0.029,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_008_eleven_uploads_rejected",
+      "status": "passed",
+      "timeSeconds": 0.034,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_009_single_file_over_20_mib_rejected",
+      "status": "passed",
+      "timeSeconds": 0.81,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_010_same_name_uploads_are_distinct",
+      "status": "passed",
+      "timeSeconds": 0.092,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_012_idempotency_and_payload_conflict",
+      "status": "failed",
+      "timeSeconds": 2.876,
+      "message": "AssertionError: {'cancelRequestedAt': None, 'collectMs': 9, 'createdAt': '2026-12-03T08:17:00.154Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_013_foreign_attachment_rejected",
+      "status": "passed",
+      "timeSeconds": 0.102,
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_014_real_file_correctness_and_usage",
+      "status": "error",
+      "timeSeconds": 2.092,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_015_sse_replay_monotonic_and_done",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_016_invalid_sse_cursor[-1]",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_016_invalid_sse_cursor[1.5]",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_016_invalid_sse_cursor[NaN]",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_016_invalid_sse_cursor[abc]",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_017_sse_cursor_max_of_header_and_query",
+      "status": "error",
+      "timeSeconds": 0.0,
+      "message": "failed on setup with \"AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}\nassert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed\"",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_018_resume_context_and_old_snapshot",
+      "status": "failed",
+      "timeSeconds": 1.472,
+      "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_019_cancel_idempotent_and_busy_delete",
+      "status": "passed",
+      "timeSeconds": 0.152,
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_020_analysis_total_matches_full_input",
+      "status": "failed",
+      "timeSeconds": 1.511,
+      "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_021_meeting_actions_decisions_and_follow_up",
+      "status": "failed",
+      "timeSeconds": 1.78,
+      "message": "AssertionError: assert 'failed' == 'succeeded'\n  \n  - succeeded\n  + failed",
+      "lastExecution": "api-live"
+    },
+    {
+      "class": "api.test_http",
+      "name": "test_f_api_011_rename_and_blank_rejection",
+      "status": "passed",
+      "timeSeconds": 0.041,
+      "lastExecution": "api-basic-final"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_001_initial_layout_and_no_console_exception[chromium]",
+      "status": "passed",
+      "timeSeconds": 3.299,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_002_create_session_from_button[chromium]",
+      "status": "passed",
+      "timeSeconds": 1.64,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_003_empty_message_cannot_submit[chromium]",
+      "status": "passed",
+      "timeSeconds": 1.703,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_004_drafts_isolated_by_session[chromium]",
+      "status": "passed",
+      "timeSeconds": 2.309,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_005_upload_chinese_filename[chromium]",
+      "status": "passed",
+      "timeSeconds": 3.437,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_006_unsupported_file_has_readable_error[chromium]",
+      "status": "passed",
+      "timeSeconds": 3.854,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-390-844]",
+      "status": "failed",
+      "timeSeconds": 13.194,
+      "message": "AssertionError: 任务输入所在主栏被两侧栏挤没：{'x': 264, 'y': 0, 'width': 0, 'height': 844}\nassert ({'height': 844, 'width': 0, 'x': 264, 'y': 0} is not None and 0 > 0)",
+      "lastExecution": "responsive-final"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_008_session_titles_do_not_execute_html[chromium]",
+      "status": "passed",
+      "timeSeconds": 2.164,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_014_csv_preview_quotes_newlines_clipping_and_full_download[chromium]",
+      "status": "passed",
+      "timeSeconds": 2.381,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_015_markdown_preview_preserves_text_without_script_execution[chromium]",
+      "status": "passed",
+      "timeSeconds": 2.566,
+      "lastExecution": "browser-basic"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-768-1024]",
+      "status": "passed",
+      "timeSeconds": 1.235,
+      "lastExecution": "responsive-final"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_007_responsive_layout_has_no_horizontal_overflow[chromium-1440-900]",
+      "status": "passed",
+      "timeSeconds": 2.302,
+      "lastExecution": "responsive-final"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_009_real_send_refresh_and_result[chromium]",
+      "status": "failed",
+      "timeSeconds": 49.426,
+      "message": "Failed: 任务 run_3cb38d62b5314a97 在 45.0s 内未结束",
+      "lastExecution": "browser-agent"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_010_download_contains_actual_result[chromium]",
+      "status": "failed",
+      "timeSeconds": 46.563,
+      "message": "Failed: 任务 run_772b6654f5e84a04 在 45.0s 内未结束",
+      "lastExecution": "browser-agent"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_011_html_preview_sandbox_and_csp[chromium]",
+      "status": "failed",
+      "timeSeconds": 46.47,
+      "message": "Failed: 任务 run_a45f7b6b6f3844aa 在 45.0s 内未结束",
+      "lastExecution": "browser-agent"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_012_page_close_does_not_cancel_task[chromium]",
+      "status": "passed",
+      "timeSeconds": 42.37,
+      "lastExecution": "browser-agent"
+    },
+    {
+      "class": "browser.test_workbench",
+      "name": "test_f_ui_013_upload_analyze_preview_and_download[chromium]",
+      "status": "failed",
+      "timeSeconds": 50.554,
+      "message": "Failed: 任务 run_3f0db5b87e054046 在 45.0s 内未结束",
+      "lastExecution": "browser-agent"
+    }
+  ],
+  "latestPythonTotals": {
+    "passed": 41,
+    "failed": 9,
+    "error": 7
+  },
+  "pythonNotExecutedCount": 0,
+  "realRuns": [
+    {
+      "id": "run_3cb38d62b5314a97",
+      "sessionId": "sess_eddce11a5ebc4b23",
+      "status": "cancelled",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": null,
+      "execMs": null,
+      "collectMs": null,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_3cb38d62b5314a97/metadata.json"
+    },
+    {
+      "id": "run_3f0db5b87e054046",
+      "sessionId": "sess_4b1e5001ae344c5c",
+      "status": "cancelled",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": 5,
+      "execMs": 45119,
+      "collectMs": 25,
+      "usage": null,
+      "artifactCount": 4,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_3f0db5b87e054046/metadata.json"
+    },
+    {
+      "id": "run_4bfeafd23de14d99",
+      "sessionId": "sess_68f5b888267b40c6",
+      "status": "failed",
+      "errorCode": "UPSTREAM_API_ERROR",
+      "errorStage": "model_api",
+      "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+      "queueMs": 3,
+      "execMs": 1646,
+      "collectMs": 9,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_4bfeafd23de14d99/metadata.json"
+    },
+    {
+      "id": "run_4ddd9048b9b34d63",
+      "sessionId": "sess_84eb5df120ac4df0",
+      "status": "failed",
+      "errorCode": "UPSTREAM_API_ERROR",
+      "errorStage": "model_api",
+      "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+      "queueMs": 8,
+      "execMs": 2677,
+      "collectMs": 9,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_4ddd9048b9b34d63/metadata.json"
+    },
+    {
+      "id": "run_4f6aae2504624403",
+      "sessionId": "sess_8b8385a4b7ec43c4",
+      "status": "cancelled",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": 2,
+      "execMs": 9,
+      "collectMs": 3,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_4f6aae2504624403/metadata.json"
+    },
+    {
+      "id": "run_53e6fe0633164c81",
+      "sessionId": "sess_238ae9a72ad9457b",
+      "status": "succeeded",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": 1,
+      "execMs": 41289,
+      "collectMs": 21,
+      "usage": {
+        "inputTokens": 27924,
+        "cachedInputTokens": 16563,
+        "outputTokens": 800,
+        "reasoningOutputTokens": 211
+      },
+      "artifactCount": 2,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_53e6fe0633164c81/metadata.json"
+    },
+    {
+      "id": "run_5f0bc32ab3834ae7",
+      "sessionId": "sess_a7ca280ff3604560",
+      "status": "failed",
+      "errorCode": "UPSTREAM_API_ERROR",
+      "errorStage": "model_api",
+      "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+      "queueMs": 1,
+      "execMs": 1386,
+      "collectMs": 4,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_5f0bc32ab3834ae7/metadata.json"
+    },
+    {
+      "id": "run_772b6654f5e84a04",
+      "sessionId": "sess_29c22bb01eb844d6",
+      "status": "cancelled",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": 27965,
+      "execMs": 17179,
+      "collectMs": 8,
+      "usage": null,
+      "artifactCount": 2,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_772b6654f5e84a04/metadata.json"
+    },
+    {
+      "id": "run_9e779c2483204878",
+      "sessionId": "sess_be92802863bc417b",
+      "status": "failed",
+      "errorCode": "UPSTREAM_API_ERROR",
+      "errorStage": "model_api",
+      "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+      "queueMs": 2,
+      "execMs": 1440,
+      "collectMs": 5,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_9e779c2483204878/metadata.json"
+    },
+    {
+      "id": "run_a45f7b6b6f3844aa",
+      "sessionId": "sess_4e1de649d4084a0d",
+      "status": "cancelled",
+      "errorCode": null,
+      "errorStage": null,
+      "errorMessage": null,
+      "queueMs": 3,
+      "execMs": 45141,
+      "collectMs": 17,
+      "usage": null,
+      "artifactCount": 3,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_a45f7b6b6f3844aa/metadata.json"
+    },
+    {
+      "id": "run_cddf76421e6e422a",
+      "sessionId": "sess_82736429f1804006",
+      "status": "failed",
+      "errorCode": "UPSTREAM_API_ERROR",
+      "errorStage": "model_api",
+      "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+      "queueMs": 3,
+      "execMs": 1977,
+      "collectMs": 2,
+      "usage": null,
+      "artifactCount": 0,
+      "evidence": "qa/reports/2026-12-03-rerun/model-runs/run-run_cddf76421e6e422a/metadata.json"
+    }
+  ],
+  "realRunTotals": {
+    "cancelled": 5,
+    "failed": 5,
+    "succeeded": 1
+  },
+  "boundaries": [
+    "夹具与真实模型结果分开；error表示前置失败，不把它当业务断言通过。",
+    "同一用例多次运行只在latest计一次，executions保留全部原始轮次。",
+    "Python/Node耗时包含测试开销；execMs为服务端记录的实际轮次运行时长。",
+    "失败的模型轮次不能证明续聊、材料分析正确性、成果或成功SSE通过。"
+  ]
+}

@@ -264,10 +264,11 @@ def test_f_api_021_meeting_actions_decisions_and_follow_up(api, new_session, sub
     uploaded = upload(api, s["id"], "meeting.txt", material)[0]
     prompt = (
         "分析附件 meeting.txt，创建 outputs/meeting.json。结构严格为："
-        "{\"actions\":[{\"owner\":\"负责人\",\"task\":\"后端接口或前端页面或测试报告\","
-        "\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"接口契约已确认\","
-        "\"部署采用前端 Nginx 与后端 Node 两个容器\"],"
-        "\"pending\":[\"成果包是否需要额外包含使用说明\"]}。"
+        "{\"actions\":[{\"owner\":\"负责人\",\"task\":\"交付物名称\","
+        "\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"已确认事项\"],"
+        "\"pending\":[\"待确认事项\"]}。"
+        "task只写对应交付物名称，省略负责/完成/执行等过程动作。"
+        "已确认和待确认事项逐字提取，已确认句拆成独立事项，移除待确认前缀和句末句号。"
         "从原文提取实际负责人、日期与状态，不遗漏行动项，不把待确认写成已确认。"
     )
     first = submit(s["id"], prompt, [uploaded["id"]])

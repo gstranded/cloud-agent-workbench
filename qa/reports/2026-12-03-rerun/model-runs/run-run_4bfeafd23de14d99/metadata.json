@@ -1,0 +1,93 @@
+{
+  "run": {
+    "id": "run_4bfeafd23de14d99",
+    "sessionId": "sess_68f5b888267b40c6",
+    "userMessageId": "msg_b3c83c3b0ed84019",
+    "requestId": "0ad37a2d945144df93454ae318cac093",
+    "message": "分析附件 meeting.txt，创建 outputs/meeting.json。结构严格为：{\"actions\":[{\"owner\":\"负责人\",\"task\":\"后端接口或前端页面或测试报告\",\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"接口契约已确认\",\"部署采用前端 Nginx 与后端 Node 两个容器\"],\"pending\":[\"成果包是否需要额外包含使用说明\"]}。从原文提取实际负责人、日期与状态，不遗漏行动项，不把待确认写成已确认。",
+    "fileIds": [
+      "file_3525c3f2cd284d54"
+    ],
+    "status": "failed",
+    "retryOf": null,
+    "cancelRequestedAt": null,
+    "createdAt": "2026-12-03T08:17:08.617Z",
+    "startedAt": "2026-12-03T08:17:08.620Z",
+    "finishedAt": "2026-12-03T08:17:10.280Z",
+    "queueMs": 3,
+    "execMs": 1646,
+    "collectMs": 9,
+    "exitCode": 1,
+    "errorCode": "UPSTREAM_API_ERROR",
+    "errorStage": "model_api",
+    "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+    "usage": null
+  },
+  "files": [
+    {
+      "id": "file_da95021fee344019",
+      "sessionId": "sess_68f5b888267b40c6",
+      "runId": null,
+      "kind": "workspace",
+      "relativePath": "inputs/meeting.txt",
+      "displayName": "meeting.txt",
+      "mime": "text/plain; charset=utf-8",
+      "size": 332,
+      "sha256": "177420df7ce20377a420fda693318259a018883f5ba36e336ef70401b2be2a8b",
+      "completeness": "complete",
+      "createdAt": "2026-12-03T08:17:10.347Z"
+    },
+    {
+      "id": "file_3525c3f2cd284d54",
+      "sessionId": "sess_68f5b888267b40c6",
+      "runId": null,
+      "kind": "input",
+      "relativePath": "inputs/meeting.txt",
+      "displayName": "meeting.txt",
+      "mime": "text/plain; charset=utf-8",
+      "size": 332,
+      "sha256": "177420df7ce20377a420fda693318259a018883f5ba36e336ef70401b2be2a8b",
+      "completeness": "complete",
+      "createdAt": "2026-12-03T08:17:08.609Z"
+    }
+  ],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_b3c83c3b0ed84019",
+        "sessionId": "sess_68f5b888267b40c6",
+        "runId": "run_4bfeafd23de14d99",
+        "role": "user",
+        "content": "分析附件 meeting.txt，创建 outputs/meeting.json。结构严格为：{\"actions\":[{\"owner\":\"负责人\",\"task\":\"后端接口或前端页面或测试报告\",\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"接口契约已确认\",\"部署采用前端 Nginx 与后端 Node 两个容器\"],\"pending\":[\"成果包是否需要额外包含使用说明\"]}。从原文提取实际负责人、日期与状态，不遗漏行动项，不把待确认写成已确认。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:17:08.617Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_4bfeafd23de14d99",
+        "sessionId": "sess_68f5b888267b40c6",
+        "userMessageId": "msg_b3c83c3b0ed84019",
+        "requestId": "0ad37a2d945144df93454ae318cac093",
+        "message": "分析附件 meeting.txt，创建 outputs/meeting.json。结构严格为：{\"actions\":[{\"owner\":\"负责人\",\"task\":\"后端接口或前端页面或测试报告\",\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"接口契约已确认\",\"部署采用前端 Nginx 与后端 Node 两个容器\"],\"pending\":[\"成果包是否需要额外包含使用说明\"]}。从原文提取实际负责人、日期与状态，不遗漏行动项，不把待确认写成已确认。",
+        "fileIds": [
+          "file_3525c3f2cd284d54"
+        ],
+        "status": "failed",
+        "retryOf": null,
+        "cancelRequestedAt": null,
+        "createdAt": "2026-12-03T08:17:08.617Z",
+        "startedAt": "2026-12-03T08:17:08.620Z",
+        "finishedAt": "2026-12-03T08:17:10.280Z",
+        "queueMs": 3,
+        "execMs": 1646,
+        "collectMs": 9,
+        "exitCode": 1,
+        "errorCode": "UPSTREAM_API_ERROR",
+        "errorStage": "model_api",
+        "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+        "usage": null
+      }
+    ]
+  }
+}

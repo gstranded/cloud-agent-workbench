@@ -2,7 +2,7 @@
 
 将真实 **OpenAI Codex CLI（`0.173.0`）** 的代码开发与日常文件分析能力带到浏览器中的云端工作台。采用**前后端分离双容器架构**与**暖调极简编辑风三栏界面**，支持多会话并发推进、页面关闭/容器重启后持久恢复、三层渐进式执行过程可视化，以及按轮次快照的成果在线预览与打包下载。
 
-![云端工作台 · 代码开发与多轮成果快照](evidence/screenshots/01-code-workbench.png)
+![云端 Agent 助手工作台桌面实景](qa/reports/2026-12-03-rerun/observed-desktop.png)
 
 ---
 
@@ -114,21 +114,17 @@ docker compose logs -f backend
 
 ## 四、使用指南与双场景演示
 
-完整提示词、内置演示材料（`fixtures/`）及独立数据基准复算见 [docs/demo.md](docs/demo.md)。
+仓库内置两套开箱即用的演示材料与 Prompt（详见 [简单演示指南](docs/demo.md)、[双场景进阶演示](docs/demo-复杂案例.md) 与 [演示材料目录](fixtures/demo/README.md)）：
 
-### 场景一：代码开发与多轮迭代（离线 CSV 检查小工具）
-1. 点击左侧 **「新建会话」**，提交开发离线 CSV 检查小工具（`code/index.html` + `code/README.md`）的指令；
-2. 观察实时折叠工作轨迹中的命令执行与输出，完成后点击内联成果卡或右侧 **「成果」→ `code/index.html` →「运行」**，在离线沙箱 iframe 中直接选择 `fixtures/sample.csv` 验证统计（7 行、2 个空值、金额合计 `3000`、异常行号 `4` 和 `7`）；
-3. 同一会话继续提出 **「增加导出异常行 CSV 功能」**，Codex 经原生 `resume` 复用上下文完成增量修改，右侧保留第 1 轮与第 2 轮独立快照，且可在沙箱内直接触发异常行 CSV 导出下载。
-
-![离线 HTML 小工具沙箱预览](evidence/screenshots/02-html-tool-preview.png)
+### 场景一：代码开发与多轮迭代（离线小工具）
+1. 点击左侧 **「新建会话」**，提交开发离线单文件网页工具（如中文待办清单或离线 CSV 数据检查工具，保存至 `code/index.html` + `code/README.md`）的指令；
+2. 观察实时折叠工作轨迹中的命令执行与输出，完成后点击内联成果卡或右侧 **「成果」→ `code/index.html` →「运行」**，在离线沙箱 iframe（`sandbox="allow-scripts allow-downloads"` + 禁网 CSP）中直接交互验证；
+3. 同一会话继续提出修改意见（如增加“导出异常行 CSV”或新交互功能），Codex 经原生 `resume` 复用上下文完成增量修改，右侧保留第 1 轮与第 2 轮独立快照，支持单文件预览、下载与 `code.zip` / `artifacts.zip` 打包下载。
 
 ### 场景二：日常材料上传分析与后续整理（并行多会话）
-1. 在会话 A 运行期间新建 **会话 B**，拖拽或点击 **「上传材料」** 上传 `fixtures/project-notes.md` 与 `fixtures/work-items.csv`；
-2. 要求助手先用 `python3` 复算工作项总数与状态分布，产出 `outputs/report.md` 和 `outputs/action-items.csv`，未明确字段标“待确认”；
-3. 在线预览渲染后的 Markdown 报告与表格化 CSV，再追问按“今天处理 / 本周处理 / 待确认”重排待办，下载单文件或 `artifacts.zip`。
-
-![日常材料分析与 Markdown 报告预览](evidence/screenshots/04-markdown-report-preview.png)
+1. 在会话 A 运行期间新建 **会话 B**，点击左下角 **`+`** 或拖拽上传工作材料（如 `fixtures/demo/simple/订单明细.csv` 或 `fixtures/project-notes.md` + `fixtures/work-items.csv`）；
+2. 要求助手用 `python3` 复算核对并输出修正后的 CSV / Excel（`.xlsx`）或结构化 Markdown 报告（`outputs/report.md`、`outputs/action-items.csv`），未明确字段标“待确认”；
+3. 在线预览渲染后的 Markdown 报告与表格化 CSV，再追问进行二次整理或分组，对比两轮快照并下载成果。
 
 ---
 
@@ -157,12 +153,11 @@ npm run dev:frontend
 
 ## 六、实际验证结果与证据
 
-详细实测记录、命令、退出码、成果哈希与真实 Token 用量见 [docs/verification.md](docs/verification.md) 与 `evidence/` 目录：
+详细实测记录与 QA 回归报告见 [docs/verification.md](docs/verification.md) 与 [qa/reports/2026-12-03-rerun.md](qa/reports/2026-12-03-rerun.md)：
 
-- 环境版本记录：[evidence/environment.txt](evidence/environment.txt)
-- 真实 E2E 脱敏事件流：[evidence/runs/](evidence/runs/)
-- 实测汇总数据：[evidence/results/verification.json](evidence/results/verification.json)
-- 真实浏览器截图：[evidence/screenshots/](evidence/screenshots/)
+- **架构与静态检查**：`npm run check:boundaries`（20 个源码文件通过）、`npm run typecheck`（contracts / backend / frontend 全通过）；
+- **单元与集成自动化**：独立 QA 严格模式单元合同测试 **148/148 通过**，无模型 HTTP API 回归 **27/27 通过**，Docker 双容器健康启动（非 root `uid=1000(node)`，`codex-cli 0.173.0`）；
+- **环境与真实脱敏事件流**：[evidence/environment.txt](evidence/environment.txt)、[evidence/runs/](evidence/runs/)。
 
 ---
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加一计数器</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8;
+    color: #1f2933;
+  }
+  .panel {
+    text-align: center;
+    padding: 2rem 2.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+  }
+  h1 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 600; }
+  #count {
+    display: block;
+    font-size: 3rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  button {
+    font-size: 1rem;
+    padding: .6rem 1.6rem;
+    border: 0;
+    border-radius: 8px;
+    background: #2f6feb;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: #2559c4; }
+  button:active { transform: translateY(1px); }
+</style>
+</head>
+<body>
+  <main class="panel">
+    <h1>计数器</h1>
+    <span id="count">0</span>
+    <button id="increment" type="button">加一</button>
+  </main>
+  <script>
+    (function () {
+      var countEl = document.getElementById('count');
+      var button = document.getElementById('increment');
+      var value = 0;
+
+      button.addEventListener('click', function () {
+        value += 1;
+        countEl.textContent = String(value);
+      });
+    })();
+  </script>
+</body>
+</html>

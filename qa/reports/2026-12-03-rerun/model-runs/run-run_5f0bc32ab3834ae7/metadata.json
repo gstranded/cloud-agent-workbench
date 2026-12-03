@@ -1,0 +1,62 @@
+{
+  "run": {
+    "id": "run_5f0bc32ab3834ae7",
+    "sessionId": "sess_a7ca280ff3604560",
+    "userMessageId": "msg_005a7fdbf6a3470f",
+    "requestId": "52bc75d4ae364e9288efe632483bca0b",
+    "message": "记住本会话代号 QA-RIVER-73。创建 outputs/memo.txt，内容严格为 first。",
+    "fileIds": [],
+    "status": "failed",
+    "retryOf": null,
+    "cancelRequestedAt": null,
+    "createdAt": "2026-12-03T08:17:05.446Z",
+    "startedAt": "2026-12-03T08:17:05.447Z",
+    "finishedAt": "2026-12-03T08:17:06.840Z",
+    "queueMs": 1,
+    "execMs": 1386,
+    "collectMs": 4,
+    "exitCode": 1,
+    "errorCode": "UPSTREAM_API_ERROR",
+    "errorStage": "model_api",
+    "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+    "usage": null
+  },
+  "files": [],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_005a7fdbf6a3470f",
+        "sessionId": "sess_a7ca280ff3604560",
+        "runId": "run_5f0bc32ab3834ae7",
+        "role": "user",
+        "content": "记住本会话代号 QA-RIVER-73。创建 outputs/memo.txt，内容严格为 first。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:17:05.446Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_5f0bc32ab3834ae7",
+        "sessionId": "sess_a7ca280ff3604560",
+        "userMessageId": "msg_005a7fdbf6a3470f",
+        "requestId": "52bc75d4ae364e9288efe632483bca0b",
+        "message": "记住本会话代号 QA-RIVER-73。创建 outputs/memo.txt，内容严格为 first。",
+        "fileIds": [],
+        "status": "failed",
+        "retryOf": null,
+        "cancelRequestedAt": null,
+        "createdAt": "2026-12-03T08:17:05.446Z",
+        "startedAt": "2026-12-03T08:17:05.447Z",
+        "finishedAt": "2026-12-03T08:17:06.840Z",
+        "queueMs": 1,
+        "execMs": 1386,
+        "collectMs": 4,
+        "exitCode": 1,
+        "errorCode": "UPSTREAM_API_ERROR",
+        "errorStage": "model_api",
+        "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+        "usage": null
+      }
+    ]
+  }
+}

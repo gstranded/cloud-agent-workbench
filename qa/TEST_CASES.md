@@ -202,8 +202,8 @@
 | D-UI-17 | P0 | 点击停止 | 队列取消/运行取消分辨，不能立即假成功 | 实际run+PID核对 |
 | D-UI-18 | P0 | 失败后点重试 | 新run标明来源，不重复用户气泡 | UI+历史核对 |
 | D-UI-19 | P0 | 无模型配置进入页面 | 清晰提示未配置，仍可查历史 | 无key完整服务 |
-| D-UI-20 | P0 | Markdown含script/img/onerror/javascript | 不执行；正常Markdown语义仍显示 | fixtures/unsafe.md |
-| D-UI-21 | P0 | CSV>200行、逗号/引号/换行字段 | 合法解析，200行截断说明，下载全量 | CSV预览夹具补充 |
+| D-UI-20 | P0 | Markdown含script/img/onerror/javascript | 不执行；正常Markdown语义仍显示 | F-UI-015 |
+| D-UI-21 | P0 | CSV>200行、逗号/引号/换行字段 | 合法解析，200行截断说明，下载全量 | F-UI-014 |
 | D-UI-22 | P0 | HTML尝试联网/parent/顶层导航/表单 | CSP+sandbox实际阻断；离线脚本可用 | 恶意HTML控制网络/DOM |
 | D-UI-23 | P0 | HTML离线blob导出CSV | 正常下载，不需same-origin权限 | 实际点击导出 |
 | D-UI-24 | P0 | 多轮同名成果选择旧轮 | 不覆盖选中版本，下载哈希匹配该轮 | 两轮UI验收 |

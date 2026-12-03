@@ -1,0 +1,62 @@
+{
+  "run": {
+    "id": "run_3cb38d62b5314a97",
+    "sessionId": "sess_eddce11a5ebc4b23",
+    "userMessageId": "msg_9669abe2adf249e2",
+    "requestId": "d1964207-c70f-4fa8-bc28-52f9a57ac78b",
+    "message": "创建 outputs/browser-result.txt，内容为 browser-ok。",
+    "fileIds": [],
+    "status": "cancelled",
+    "retryOf": null,
+    "cancelRequestedAt": "2026-12-03T08:25:08.076Z",
+    "createdAt": "2026-12-03T08:24:22.937Z",
+    "startedAt": null,
+    "finishedAt": "2026-12-03T08:25:08.076Z",
+    "queueMs": null,
+    "execMs": null,
+    "collectMs": null,
+    "exitCode": null,
+    "errorCode": null,
+    "errorStage": null,
+    "errorMessage": null,
+    "usage": null
+  },
+  "files": [],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_9669abe2adf249e2",
+        "sessionId": "sess_eddce11a5ebc4b23",
+        "runId": "run_3cb38d62b5314a97",
+        "role": "user",
+        "content": "创建 outputs/browser-result.txt，内容为 browser-ok。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:24:22.937Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_3cb38d62b5314a97",
+        "sessionId": "sess_eddce11a5ebc4b23",
+        "userMessageId": "msg_9669abe2adf249e2",
+        "requestId": "d1964207-c70f-4fa8-bc28-52f9a57ac78b",
+        "message": "创建 outputs/browser-result.txt，内容为 browser-ok。",
+        "fileIds": [],
+        "status": "cancelled",
+        "retryOf": null,
+        "cancelRequestedAt": "2026-12-03T08:25:08.076Z",
+        "createdAt": "2026-12-03T08:24:22.937Z",
+        "startedAt": null,
+        "finishedAt": "2026-12-03T08:25:08.076Z",
+        "queueMs": null,
+        "execMs": null,
+        "collectMs": null,
+        "exitCode": null,
+        "errorCode": null,
+        "errorStage": null,
+        "errorMessage": null,
+        "usage": null
+      }
+    ]
+  }
+}

@@ -16,8 +16,39 @@ import { StatusBadge } from "./shared/ui";
 
 export function App() {
   const ctrl = useWorkbenchController();
-  const [leftOpen, setLeftOpen] = React.useState(true);
-  const [rightOpen, setRightOpen] = React.useState(true);
+  const [desktopRightOpen, setDesktopRightOpen] = React.useState(true);
+  const [mobileLeftOpen, setMobileLeftOpen] = React.useState(false);
+  const [mobileRightOpen, setMobileRightOpen] = React.useState(false);
+  const [selectedModel, setSelectedModel] = React.useState<string | null>(null);
+
+  const sessionUsage = React.useMemo(() => {
+    let inputTokens = 0;
+    let cachedInputTokens = 0;
+    let outputTokens = 0;
+    let reasoningOutputTokens = 0;
+    let hasReasoning = false;
+    for (const run of ctrl.runs) {
+      if (!run.usage) continue;
+      inputTokens += run.usage.inputTokens;
+      cachedInputTokens += run.usage.cachedInputTokens;
+      outputTokens += run.usage.outputTokens;
+      if (run.usage.reasoningOutputTokens !== null) {
+        reasoningOutputTokens += run.usage.reasoningOutputTokens;
+        hasReasoning = true;
+      }
+    }
+    return {
+      inputTokens,
+      cachedInputTokens,
+      outputTokens,
+      reasoningOutputTokens: hasReasoning ? reasoningOutputTokens : null,
+    };
+  }, [ctrl.runs]);
+
+  const availableModels = React.useMemo(
+    () => (ctrl.health?.model ? [ctrl.health.model] : []),
+    [ctrl.health?.model],
+  );
 
   const busy = Boolean(ctrl.activeRun);
   const configured = ctrl.health ? ctrl.health.configured : true;
@@ -33,17 +64,40 @@ export function App() {
   return (
     <div
       data-testid="workbench"
-      className="flex h-screen w-screen overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+      className="relative flex h-screen w-screen overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
     >
-      {/* Left Sidebar */}
-      <div className={`${leftOpen ? "block" : "hidden"} lg:block h-full shrink-0`}>
+      {/* Mobile drawer backdrop (hidden on >= 1024px via pure CSS) */}
+      {(mobileLeftOpen || mobileRightOpen) && (
+        <div
+          className="fixed inset-0 z-30 bg-[#1f1c18]/30 backdrop-blur-[1px] lg:hidden"
+          onClick={() => {
+            setMobileLeftOpen(false);
+            setMobileRightOpen(false);
+          }}
+        />
+      )}
+
+      {/* Left Sidebar: pure CSS responsive — hidden on <1024px unless mobile drawer opened */}
+      <div
+        className={
+          mobileLeftOpen
+            ? "fixed inset-y-0 left-0 z-40 h-full max-w-[85vw] shadow-2xl lg:static lg:z-auto lg:max-w-none lg:shadow-none shrink-0"
+            : "hidden lg:block h-full shrink-0"
+        }
+      >
         <Sidebar
           sessions={ctrl.sessions}
           selectedSessionId={ctrl.selectedSessionId}
           health={ctrl.health}
           creating={ctrl.creating}
-          onSelect={ctrl.selectSession}
-          onCreate={() => void ctrl.createSession()}
+          onSelect={(id) => {
+            ctrl.selectSession(id);
+            setMobileLeftOpen(false);
+          }}
+          onCreate={() => {
+            void ctrl.createSession();
+            setMobileLeftOpen(false);
+          }}
           onDelete={(id) => void ctrl.deleteSession(id)}
         />
       </div>
@@ -55,7 +109,10 @@ export function App() {
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
-              onClick={() => setLeftOpen((v) => !v)}
+              onClick={() => {
+                setMobileLeftOpen((v) => !v);
+                setMobileRightOpen(false);
+              }}
               className="lg:hidden rounded-lg p-1.5 text-[var(--ink-secondary)] hover:bg-[var(--bg-sidebar)] cursor-pointer"
               title="切换会话栏"
             >
@@ -92,9 +149,16 @@ export function App() {
             )}
             <button
               type="button"
-              onClick={() => setRightOpen((v) => !v)}
+              onClick={() => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  setDesktopRightOpen((v) => !v);
+                } else {
+                  setMobileRightOpen((v) => !v);
+                  setMobileLeftOpen(false);
+                }
+              }}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-                rightOpen
+                desktopRightOpen || mobileRightOpen
                   ? "border-[var(--border-strong)] bg-[var(--bg-sidebar)] text-[var(--ink-primary)]"
                   : "border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
@@ -159,6 +223,11 @@ export function App() {
           uploading={ctrl.uploading}
           submitting={ctrl.submitting}
           busyReason={busyReason}
+          modelName={ctrl.health?.model ?? null}
+          availableModels={availableModels}
+          selectedModel={selectedModel ?? ctrl.health?.model ?? null}
+          sessionUsage={sessionUsage}
+          onSelectModel={setSelectedModel}
           onDraftChange={ctrl.setCurrentDraft}
           onUploadFiles={(fl) => void ctrl.uploadFiles(fl)}
           onRemoveAttachment={ctrl.removeAttachment}
@@ -167,19 +236,25 @@ export function App() {
         />
       </main>
 
-      {/* Right Artifact & Workspace Inspector */}
-      {rightOpen && (
-        <div className="h-full shrink-0">
-          <ArtifactPane
-            files={ctrl.files}
-            runs={ctrl.runs}
-            loading={ctrl.filesLoading}
-            onRefresh={ctrl.refreshCurrentFiles}
-            onPreview={(file) => void ctrl.openPreview(file)}
-            onDownload={ctrl.downloadFile}
-          />
-        </div>
-      )}
+      {/* Right Artifact & Workspace Inspector: pure CSS responsive */}
+      <div
+        className={
+          mobileRightOpen
+            ? "fixed inset-y-0 right-0 z-40 h-full max-w-[90vw] shadow-2xl lg:static lg:z-auto lg:max-w-none lg:shadow-none shrink-0"
+            : desktopRightOpen
+              ? "hidden lg:block h-full shrink-0"
+              : "hidden"
+        }
+      >
+        <ArtifactPane
+          files={ctrl.files}
+          runs={ctrl.runs}
+          loading={ctrl.filesLoading}
+          onRefresh={ctrl.refreshCurrentFiles}
+          onPreview={(file) => void ctrl.openPreview(file)}
+          onDownload={ctrl.downloadFile}
+        />
+      </div>
 
       {/* Rich Multi-Format Preview Modal */}
       <PreviewModal

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="235.771" timestamp="2026-12-03T16:24:18.955505+08:00" hostname="K67GR2HN24"><testcase classname="browser.test_workbench" name="test_f_ui_009_real_send_refresh_and_result[chromium]" time="49.426"><failure message="Failed: 任务 run_3cb38d62b5314a97 在 45.0s 内未结束">workbench = &lt;Page url='http://127.0.0.1:5174/'&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x10b1bf700&gt;
+agent_permission = None, api = &lt;httpx.Client object at 0x10ad8b4c0&gt;
+
+    
+    
+    @pytest.mark.agent
+    def test_f_ui_009_real_send_refresh_and_result(workbench, new_session, agent_permission, api):
+        page = workbench
+        s = new_session(); page.reload(); page.wait_for_load_state("networkidle"); open_session(page, s)
+        page.get_by_test_id("composer").fill("创建 outputs/browser-result.txt，内容为 browser-ok。")
+        with page.expect_response(
+            lambda response: response.request.method == "POST"
+            and response.url.endswith(f"/api/sessions/{s['id']}/runs"),
+        ) as submitted:
+&gt;           page.get_by_test_id("send").click()
+
+browser/test_workbench.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;, run_id = 'run_3cb38d62b5314a97'
+timeout = 45.0
+
+    def poll_run(api, run_id, timeout=None):
+        timeout = timeout if timeout is not None else float(os.getenv("QA_RUN_TIMEOUT_SECONDS", "120"))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            value = entity(api.get(f"/api/runs/{run_id}"), "run")
+            if value["status"] in TERMINAL:
+                capture_run(api, value)
+                return value
+            time.sleep(0.1)
+&gt;       pytest.fail(f"任务 {run_id} 在 {timeout}s 内未结束")
+E       Failed: 任务 run_3cb38d62b5314a97 在 45.0s 内未结束
+
+conftest.py:63: Failed</failure></testcase><testcase classname="browser.test_workbench" name="test_f_ui_010_download_contains_actual_result[chromium]" time="46.563"><failure message="Failed: 任务 run_772b6654f5e84a04 在 45.0s 内未结束">workbench = &lt;Page url='http://127.0.0.1:5174/'&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x10b399700&gt;
+submit = &lt;function submit.&lt;locals&gt;.execute at 0x10b34daf0&gt;
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;
+
+    
+    
+    @pytest.mark.agent
+    def test_f_ui_010_download_contains_actual_result(workbench, new_session, submit, api):
+        page = workbench
+        s = new_session()
+&gt;       run = submit(s["id"], "创建 outputs/download.txt，内容严格为 downloaded-ok。")
+
+browser/test_workbench.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;, run_id = 'run_772b6654f5e84a04'
+timeout = 45.0
+
+    def poll_run(api, run_id, timeout=None):
+        timeout = timeout if timeout is not None else float(os.getenv("QA_RUN_TIMEOUT_SECONDS", "120"))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            value = entity(api.get(f"/api/runs/{run_id}"), "run")
+            if value["status"] in TERMINAL:
+                capture_run(api, value)
+                return value
+            time.sleep(0.1)
+&gt;       pytest.fail(f"任务 {run_id} 在 {timeout}s 内未结束")
+E       Failed: 任务 run_772b6654f5e84a04 在 45.0s 内未结束
+
+conftest.py:63: Failed</failure></testcase><testcase classname="browser.test_workbench" name="test_f_ui_011_html_preview_sandbox_and_csp[chromium]" time="46.470"><failure message="Failed: 任务 run_a45f7b6b6f3844aa 在 45.0s 内未结束">workbench = &lt;Page url='http://127.0.0.1:5174/'&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x10b38aee0&gt;
+submit = &lt;function submit.&lt;locals&gt;.execute at 0x10b34dd30&gt;
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;
+
+            page.get_by_test_id(f"download-{f['id']}").click()
+        assert Path(event.value.path()).read_bytes() == b"downloaded-ok"
+    
+    
+    @pytest.mark.agent
+    def test_f_ui_011_html_preview_sandbox_and_csp(workbench, new_session, submit, api):
+        page = workbench
+&gt;       s = new_session()
+
+browser/test_workbench.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;, run_id = 'run_a45f7b6b6f3844aa'
+timeout = 45.0
+
+    def poll_run(api, run_id, timeout=None):
+        timeout = timeout if timeout is not None else float(os.getenv("QA_RUN_TIMEOUT_SECONDS", "120"))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            value = entity(api.get(f"/api/runs/{run_id}"), "run")
+            if value["status"] in TERMINAL:
+                capture_run(api, value)
+                return value
+            time.sleep(0.1)
+&gt;       pytest.fail(f"任务 {run_id} 在 {timeout}s 内未结束")
+E       Failed: 任务 run_a45f7b6b6f3844aa 在 45.0s 内未结束
+
+conftest.py:63: Failed</failure></testcase><testcase classname="browser.test_workbench" name="test_f_ui_012_page_close_does_not_cancel_task[chromium]" time="42.370" /><testcase classname="browser.test_workbench" name="test_f_ui_013_upload_analyze_preview_and_download[chromium]" time="50.554"><failure message="Failed: 任务 run_3f0db5b87e054046 在 45.0s 内未结束">workbench = &lt;Page url='http://127.0.0.1:5174/'&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x10b305d30&gt;
+agent_permission = None, api = &lt;httpx.Client object at 0x10ad8b4c0&gt;
+
+        from conftest import poll_run
+        assert poll_run(api, run["id"])["status"] == "succeeded"
+    
+    
+    @pytest.mark.agent
+    def test_f_ui_013_upload_analyze_preview_and_download(workbench, new_session, agent_permission, api):
+        page = workbench
+        s = new_session()
+        page.reload(); page.wait_for_load_state("networkidle"); open_session(page, s)
+        with page.expect_response(
+            lambda response: response.request.method == "POST"
+            and response.url.endswith(f"/api/sessions/{s['id']}/uploads"),
+        ) as uploaded:
+            page.get_by_test_id("upload").set_input_files(str(FIXTURES / "transactions.csv"))
+        assert uploaded.value.status == 201
+        input_files = uploaded.value.json()["files"]
+        assert len(input_files) == 1
+        material = input_files[0]
+        pane = page.get_by_test_id("artifacts")
+        pane.get_by_role("button", name="材料 (1)", exact=True).click()
+        expect(pane).to_contain_text("transactions.csv")
+        page.get_by_test_id(f"preview-{material['id']}").click()
+        expect(page.get_by_role("table").locator("tbody tr")).to_have_count(6)
+        expect(page.get_by_role("table")).to_contain_text("T006")
+        page.keyboard.press("Escape")
+    
+        page.get_by_test_id("composer").fill(CSV_PROMPT)
+        with page.expect_response(
+            lambda response: response.request.method == "POST"
+            and response.url.endswith(f"/api/sessions/{s['id']}/runs"),
+        ) as submitted:
+            page.get_by_test_id("send").click()
+&gt;       assert submitted.value.status == 202
+
+browser/test_workbench.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = &lt;httpx.Client object at 0x10ad8b4c0&gt;, run_id = 'run_3f0db5b87e054046'
+timeout = 45.0
+
+    def poll_run(api, run_id, timeout=None):
+        timeout = timeout if timeout is not None else float(os.getenv("QA_RUN_TIMEOUT_SECONDS", "120"))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            value = entity(api.get(f"/api/runs/{run_id}"), "run")
+            if value["status"] in TERMINAL:
+                capture_run(api, value)
+                return value
+            time.sleep(0.1)
+&gt;       pytest.fail(f"任务 {run_id} 在 {timeout}s 内未结束")
+E       Failed: 任务 run_3f0db5b87e054046 在 45.0s 内未结束
+
+conftest.py:63: Failed</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,62 @@
+{
+  "run": {
+    "id": "run_4ddd9048b9b34d63",
+    "sessionId": "sess_84eb5df120ac4df0",
+    "userMessageId": "msg_638a2037be7c41e1",
+    "requestId": "eb073dd2c79b4a3981c6e6f551d23860",
+    "message": "创建 outputs/idempotent.txt，内容为 test。",
+    "fileIds": [],
+    "status": "failed",
+    "retryOf": null,
+    "cancelRequestedAt": null,
+    "createdAt": "2026-12-03T08:17:00.154Z",
+    "startedAt": "2026-12-03T08:17:00.162Z",
+    "finishedAt": "2026-12-03T08:17:02.870Z",
+    "queueMs": 8,
+    "execMs": 2677,
+    "collectMs": 9,
+    "exitCode": 1,
+    "errorCode": "UPSTREAM_API_ERROR",
+    "errorStage": "model_api",
+    "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+    "usage": null
+  },
+  "files": [],
+  "history": {
+    "messages": [
+      {
+        "id": "msg_638a2037be7c41e1",
+        "sessionId": "sess_84eb5df120ac4df0",
+        "runId": "run_4ddd9048b9b34d63",
+        "role": "user",
+        "content": "创建 outputs/idempotent.txt，内容为 test。",
+        "deliveryStatus": "complete",
+        "createdAt": "2026-12-03T08:17:00.154Z"
+      }
+    ],
+    "runs": [
+      {
+        "id": "run_4ddd9048b9b34d63",
+        "sessionId": "sess_84eb5df120ac4df0",
+        "userMessageId": "msg_638a2037be7c41e1",
+        "requestId": "eb073dd2c79b4a3981c6e6f551d23860",
+        "message": "创建 outputs/idempotent.txt，内容为 test。",
+        "fileIds": [],
+        "status": "failed",
+        "retryOf": null,
+        "cancelRequestedAt": null,
+        "createdAt": "2026-12-03T08:17:00.154Z",
+        "startedAt": "2026-12-03T08:17:00.162Z",
+        "finishedAt": "2026-12-03T08:17:02.870Z",
+        "queueMs": 8,
+        "execMs": 2677,
+        "collectMs": 9,
+        "exitCode": 1,
+        "errorCode": "UPSTREAM_API_ERROR",
+        "errorStage": "model_api",
+        "errorMessage": "{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}",
+        "usage": null
+      }
+    ]
+  }
+}

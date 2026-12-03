@@ -1,0 +1,11 @@
+id: 1
+event: run.queued
+data: {"runId":"run_3cb38d62b5314a97","seq":1,"type":"run.queued","payload":{"retryOf":null,"resetThread":false,"activeRuns":2,"maxConcurrentRuns":2},"createdAt":"2026-12-03T08:24:22.939Z"}
+
+id: 2
+event: run.finished
+data: {"runId":"run_3cb38d62b5314a97","seq":2,"type":"run.finished","payload":{"status":"cancelled","reason":"cancelled_in_queue"},"createdAt":"2026-12-03T08:25:08.082Z"}
+
+event: done
+data: {"runId":"run_3cb38d62b5314a97","status":"cancelled"}
+

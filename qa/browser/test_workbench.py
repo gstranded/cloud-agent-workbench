@@ -79,8 +79,12 @@ def test_f_ui_006_unsupported_file_has_readable_error(workbench, new_session):
 def test_f_ui_007_responsive_layout_has_no_horizontal_overflow(workbench, width, height):
     page = workbench
     page.set_viewport_size({"width": width, "height": height})
+    main = page.locator("main").bounding_box()
+    assert main is not None and main["width"] > 0, f"任务输入所在主栏被两侧栏挤没：{main}"
     expect(page.get_by_test_id("composer")).to_be_visible()
     expect(page.get_by_test_id("send")).to_be_visible()
+    expect(page.get_by_test_id("composer")).to_be_in_viewport(ratio=1)
+    expect(page.get_by_test_id("send")).to_be_in_viewport(ratio=1)
     assert page.locator("body").evaluate("(body) => body.scrollWidth <= innerWidth + 2")
 
 
@@ -263,7 +267,7 @@ def test_f_ui_015_markdown_preview_preserves_text_without_script_execution(workb
     page.reload(); page.wait_for_load_state("networkidle"); open_session(page, s)
     page.get_by_test_id("artifacts").get_by_role("button", name="材料 (1)", exact=True).click()
     page.get_by_test_id(f"preview-{file['id']}").click()
-    expect(page.locator(".editorial-prose")).to_contain_text("正常标题")
+    expect(page.locator(".editorial-prose")).to_contain_text("正常中文段落应该可读")
     assert page.evaluate("window.__qa_xss") is None
     assert page.locator(".editorial-prose script,.editorial-prose img[onerror]").count() == 0
     assert page.locator('.editorial-prose a[href^="javascript:"]').count() == 0

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="7" failures="4" skipped="0" tests="39" time="15.858" timestamp="2026-12-03T16:16:54.537611+08:00" hostname="K67GR2HN24"><testcase classname="api.test_http" name="test_f_api_001_health_schema_and_no_secret" time="0.904" /><testcase classname="api.test_http" name="test_f_api_002_create_list_history_and_delete" time="0.068" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/messages]" time="0.008" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/sessions/missing/files]" time="0.007" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/runs/missing]" time="0.005" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/content]" time="0.006" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/download]" time="0.005" /><testcase classname="api.test_http" name="test_f_api_003_unknown_resource_returns_json_404[/api/files/missing/preview]" time="0.005" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload0]" time="0.030" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload1]" time="0.031" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload2]" time="0.033" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload3]" time="0.033" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload4]" time="0.030" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload5]" time="0.045" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload6]" time="0.036" /><testcase classname="api.test_http" name="test_f_api_004_invalid_run_body_rejected_before_execution[payload7]" time="0.054" /><testcase classname="api.test_http" name="test_f_api_005_malformed_json_is_standard_error" time="0.199" /><testcase classname="api.test_http" name="test_f_api_006_upload_list_content_download_byte_equality" time="0.281" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[a.exe-text]" time="0.068" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[.env-secret]" time="0.079" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-\xff]" time="0.049" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-\xc3(]" time="0.050" /><testcase classname="api.test_http" name="test_f_api_007_invalid_upload_rejected[bad.txt-a\x00b]" time="0.057" /><testcase classname="api.test_http" name="test_f_api_008_eleven_uploads_rejected" time="0.044" /><testcase classname="api.test_http" name="test_f_api_009_single_file_over_20_mib_rejected" time="2.117" /><testcase classname="api.test_http" name="test_f_api_010_same_name_uploads_are_distinct" time="1.165" /><testcase classname="api.test_http" name="test_f_api_012_idempotency_and_payload_conflict" time="2.876"><failure message="AssertionError: {'cancelRequestedAt': None, 'collectMs': 9, 'createdAt': '2026-12-03T08:17:00.154Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed">api = &lt;httpx.Client object at 0x108d78400&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x108fd2040&gt;
+agent_permission = None
+
+    @pytest.mark.agent
+    def test_f_api_012_idempotency_and_payload_conflict(api, new_session, agent_permission):
+        s = new_session()
+        body = {"requestId": uuid.uuid4().hex, "message": "创建 outputs/idempotent.txt，内容为 test。", "fileIds": []}
+        a = api.post(f"/api/sessions/{s['id']}/runs", json=body)
+        assert a.status_code == 202, a.text
+        b = api.post(f"/api/sessions/{s['id']}/runs", json=body)
+        assert b.status_code in (200, 202), b.text
+        assert entity(a, "run")["id"] == entity(b, "run")["id"]
+        error(api.post(f"/api/sessions/{s['id']}/runs", json={**body, "message": "不同内容"}), 409, "IDEMPOTENCY_CONFLICT")
+        r = poll_run(api, entity(a, "run")["id"])
+&gt;       assert r["status"] == "succeeded", r
+E       AssertionError: {'cancelRequestedAt': None, 'collectMs': 9, 'createdAt': '2026-12-03T08:17:00.154Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E       assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+api/test_http.py:159: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_013_foreign_attachment_rejected" time="0.102" /><testcase classname="api.test_http" name="test_f_api_014_real_file_correctness_and_usage" time="2.092"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_015_sse_replay_monotonic_and_done" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_016_invalid_sse_cursor[-1]" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_016_invalid_sse_cursor[1.5]" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_016_invalid_sse_cursor[NaN]" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_016_invalid_sse_cursor[abc]" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_017_sse_cursor_max_of_header_and_query" time="0.000"><error message="failed on setup with &quot;AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}&#10;assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed&quot;">api = &lt;httpx.Client object at 0x108d78400&gt;, agent_permission = None
+
+    @pytest.fixture(scope="module")
+    def completed_run(api, agent_permission):
+        # 只读的成果/SSE/游标用例共用一次真实模型调用，减少重复请求。
+        session = entity(api.post("/api/sessions", json={"title": f"qa-sample-{uuid.uuid4().hex[:8]}"}), "session")
+        try:
+            response = api.post(f"/api/sessions/{session['id']}/runs", json={
+                "requestId": uuid.uuid4().hex,
+                "message": "请创建 outputs/qa-result.txt，内容严格为 qa-ok，不要额外说明。",
+                "fileIds": [],
+            })
+            assert response.status_code == 202, response.text
+            saved = poll_run(api, entity(response, "run")["id"])
+&gt;           assert saved["status"] == "succeeded", saved
+E           AssertionError: {'cancelRequestedAt': None, 'collectMs': 2, 'createdAt': '2026-12-03T08:17:03.325Z', 'errorCode': 'UPSTREAM_API_ERROR', ...}
+E           assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+conftest.py:156: AssertionError</error></testcase><testcase classname="api.test_http" name="test_f_api_018_resume_context_and_old_snapshot" time="1.472"><failure message="AssertionError: assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed">api = &lt;httpx.Client object at 0x108d78400&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x108fd21f0&gt;
+submit = &lt;function submit.&lt;locals&gt;.execute at 0x108f6f040&gt;
+
+    @pytest.mark.agent
+    def test_f_api_018_resume_context_and_old_snapshot(api, new_session, submit):
+        s = new_session()
+        first = submit(s["id"], "记住本会话代号 QA-RIVER-73。创建 outputs/memo.txt，内容严格为 first。")
+&gt;       assert poll_run(api, first["id"])["status"] == "succeeded"
+E       AssertionError: assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+api/test_http.py:222: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_019_cancel_idempotent_and_busy_delete" time="0.152" /><testcase classname="api.test_http" name="test_f_api_020_analysis_total_matches_full_input" time="1.511"><failure message="AssertionError: assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed">api = &lt;httpx.Client object at 0x108d78400&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x108f6f0d0&gt;
+submit = &lt;function submit.&lt;locals&gt;.execute at 0x108f6f700&gt;
+
+    @pytest.mark.agent
+    def test_f_api_020_analysis_total_matches_full_input(api, new_session, submit):
+        s = new_session()
+        f = upload(api, s["id"], "transactions.csv", (FIXTURES / "transactions.csv").read_bytes())[0]
+        run = submit(s["id"], CSV_PROMPT, [f["id"]])
+&gt;       assert poll_run(api, run["id"])["status"] == "succeeded"
+E       AssertionError: assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+api/test_http.py:255: AssertionError</failure></testcase><testcase classname="api.test_http" name="test_f_api_021_meeting_actions_decisions_and_follow_up" time="1.780"><failure message="AssertionError: assert 'failed' == 'succeeded'&#10;  &#10;  - succeeded&#10;  + failed">api = &lt;httpx.Client object at 0x108d78400&gt;
+new_session = &lt;function new_session.&lt;locals&gt;.create at 0x108f6f790&gt;
+submit = &lt;function submit.&lt;locals&gt;.execute at 0x108f6f820&gt;
+
+    @pytest.mark.agent
+    def test_f_api_021_meeting_actions_decisions_and_follow_up(api, new_session, submit):
+        s = new_session()
+        material = (FIXTURES / "meeting.txt").read_bytes()
+        uploaded = upload(api, s["id"], "meeting.txt", material)[0]
+        prompt = (
+            "分析附件 meeting.txt，创建 outputs/meeting.json。结构严格为："
+            "{\"actions\":[{\"owner\":\"负责人\",\"task\":\"后端接口或前端页面或测试报告\","
+            "\"deadline\":\"YYYY-MM-DD\"}],\"decisions\":[\"接口契约已确认\","
+            "\"部署采用前端 Nginx 与后端 Node 两个容器\"],"
+            "\"pending\":[\"成果包是否需要额外包含使用说明\"]}。"
+            "从原文提取实际负责人、日期与状态，不遗漏行动项，不把待确认写成已确认。"
+        )
+        first = submit(s["id"], prompt, [uploaded["id"]])
+&gt;       assert poll_run(api, first["id"])["status"] == "succeeded"
+E       AssertionError: assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+api/test_http.py:274: AssertionError</failure></testcase></testsuite></testsuites>

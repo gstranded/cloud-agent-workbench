@@ -1,0 +1,35 @@
+id: 1
+event: run.queued
+data: {"runId":"run_9e779c2483204878","seq":1,"type":"run.queued","payload":{"retryOf":null,"resetThread":false,"activeRuns":0,"maxConcurrentRuns":2},"createdAt":"2026-12-03T08:17:07.094Z"}
+
+id: 2
+event: run.started
+data: {"runId":"run_9e779c2483204878","seq":2,"type":"run.started","payload":{"queueMs":2,"resumingThread":false},"createdAt":"2026-12-03T08:17:07.096Z"}
+
+id: 3
+event: thread.bound
+data: {"runId":"run_9e779c2483204878","seq":3,"type":"thread.bound","payload":{"threadId":"01a23afa-88ba-7172-a55a-252389880616"},"createdAt":"2026-12-03T08:17:07.289Z"}
+
+id: 4
+event: diagnostic.warning
+data: {"runId":"run_9e779c2483204878","seq":4,"type":"diagnostic.warning","payload":{"id":"item_0","message":"Model metadata for `linext-5.3-luna` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."},"createdAt":"2026-12-03T08:17:07.292Z"}
+
+id: 5
+event: run.started
+data: {"runId":"run_9e779c2483204878","seq":5,"type":"run.started","payload":{},"createdAt":"2026-12-03T08:17:07.316Z"}
+
+id: 6
+event: run.error
+data: {"runId":"run_9e779c2483204878","seq":6,"type":"run.error","payload":{"message":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","stage":"model_api","code":"UPSTREAM_API_ERROR","fatal":true},"createdAt":"2026-12-03T08:17:08.519Z"}
+
+id: 7
+event: run.error
+data: {"runId":"run_9e779c2483204878","seq":7,"type":"run.error","payload":{"message":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","stage":"model_api","code":"UPSTREAM_API_ERROR","fatal":true},"createdAt":"2026-12-03T08:17:08.529Z"}
+
+id: 8
+event: run.finished
+data: {"runId":"run_9e779c2483204878","seq":8,"type":"run.finished","payload":{"status":"failed","exitCode":1,"errorCode":"UPSTREAM_API_ERROR","errorStage":"model_api","errorMessage":"{\"error\":{\"message\":\"模型服务请求失败，请稍后重试\",\"type\":\"model_api_error\"}}","execMs":1440,"collectMs":5,"hasThread":true},"createdAt":"2026-12-03T08:17:08.544Z"}
+
+event: done
+data: {"runId":"run_9e779c2483204878","status":"failed"}
+
